@@ -1,51 +1,45 @@
 :root {
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
-  --color-secondary: #0f766e;
-  --color-accent: #d97706;
-
-  --color-bg: #f8fafc;
+  color-scheme: light;
+  --color-primary: #a43716;
+  --color-primary-hover: #82290e;
+  --color-secondary: #775000;
+  --color-accent: #a25408;
+  --color-bg: #fffaf4;
   --color-surface: #ffffff;
-  --color-surface-alt: #eff6ff;
-  --color-border: #e2e8f0;
-
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
+  --color-surface-alt: #fff0df;
+  --color-border: #dbc7b7;
+  --color-text: #2c1c15;
+  --color-text-muted: #665148;
   --color-text-on-primary: #ffffff;
-
-  --color-success: #15803d;
+  --color-success: #166534;
   --color-success-bg: #dcfce7;
-  --color-warning: #b45309;
+  --color-warning: #8a4509;
   --color-warning-bg: #fef3c7;
-  --color-danger: #dc2626;
-  --color-danger-bg: #fee2e2;
-  --color-info: #0369a1;
+  --color-danger: #aa251c;
+  --color-danger-bg: #fce4de;
+  --color-info: #075985;
   --color-info-bg: #e0f2fe;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0b1120;
-    --color-surface: #111827;
-    --color-surface-alt: #1e293b;
-    --color-border: #334155;
-
-    --color-text: #f1f5f9;
-    --color-text-muted: #94a3b8;
-    --color-text-on-primary: #0b1120;
-
-    --color-primary: #60a5fa;
-    --color-primary-hover: #93c5fd;
-    --color-secondary: #2dd4bf;
-    --color-accent: #fbbf24;
-
-    --color-success: #4ade80;
-    --color-success-bg: #052e16;
-    --color-warning: #fbbf24;
-    --color-warning-bg: #451a03;
-    --color-danger: #f87171;
-    --color-danger-bg: #450a0a;
-    --color-info: #38bdf8;
-    --color-info-bg: #082f49;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: #ffaf7e;
+  --color-primary-hover: #ffc498;
+  --color-secondary: #ffd16b;
+  --color-accent: #ffd16b;
+  --color-bg: #15110f;
+  --color-surface: #211a17;
+  --color-surface-alt: #34251d;
+  --color-border: #604a3d;
+  --color-text: #fff5e9;
+  --color-text-muted: #d4bdb0;
+  --color-text-on-primary: #2d160d;
+  --color-success: #86efac;
+  --color-success-bg: #153326;
+  --color-warning: #ffd16b;
+  --color-warning-bg: #422808;
+  --color-danger: #ffa499;
+  --color-danger-bg: #492321;
+  --color-info: #93d8ff;
+  --color-info-bg: #163347;
 }

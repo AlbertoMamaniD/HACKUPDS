@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import type { AcceptQuotes } from '../../../application/use-cases/quotes/AcceptQuotes.js';
 import type { SubmitQuote } from '../../../application/use-cases/quotes/SubmitQuote.js';
+import { ForbiddenError } from '../../../domain/errors/DomainError.js';
 import { requireAuth, type AuthenticatedRequest } from '../middlewares/authMiddleware.js';
 import { acceptQuotesSchema, submitQuoteSchema } from '../validators/marketplaceValidators.js';
 
@@ -17,6 +18,7 @@ export function createQuoteRouter(deps: QuoteRouterDeps): Router {
 
   router.post('/requests/:id/quotes', auth, async (req: AuthenticatedRequest, res, next) => {
     try {
+      if (req.user!.role !== 'PROVIDER') throw new ForbiddenError('Entra como trabajador para enviar una oferta.');
       const body = submitQuoteSchema.parse(req.body);
       const quote = await deps.submitQuote.execute({
         ...body,

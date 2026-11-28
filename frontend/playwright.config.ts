@@ -5,8 +5,9 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
-    trace: 'on-first-retry'
+    baseURL: process.env.CHAMBA_TEST_URL ?? 'http://localhost:5173',
+    trace: 'on-first-retry',
+    launchOptions: { executablePath: process.env.CHAMBA_BROWSER_PATH }
   },
   projects: [
     { name: 'mobile-small', use: { ...devices['Pixel 5'], viewport: { width: 320, height: 640 } } },

@@ -5,7 +5,7 @@ import { marketplaceApi } from '@/core/infrastructure/marketplaceApi';
 /** Handles job completion confirmation and review submission for an assignment. */
 export function useJobAssignmentCard(requestId: string, assignmentId: string) {
   const client = useQueryClient();
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [reviewed, setReviewed] = useState(false);
 
@@ -19,6 +19,7 @@ export function useJobAssignmentCard(requestId: string, assignmentId: string) {
     onSuccess: () => {
       setReviewed(true);
       void client.invalidateQueries({ queryKey: ['request', requestId] });
+      void client.invalidateQueries({ queryKey: ['directory'] });
     }
   });
 
@@ -28,12 +29,12 @@ export function useJobAssignmentCard(requestId: string, assignmentId: string) {
     comment,
     setComment,
     reviewed,
-    confirmCompletion: () => void completeMutation.mutateAsync(),
+    confirmCompletion: () => completeMutation.mutate(),
     isCompleting: completeMutation.isPending,
     submitReview: (e: React.FormEvent) => {
       e.preventDefault();
-      if (comment.trim().length < 5) return;
-      void reviewMutation.mutateAsync();
+      if (!rating) return;
+      reviewMutation.mutate();
     },
     isReviewing: reviewMutation.isPending,
     error:

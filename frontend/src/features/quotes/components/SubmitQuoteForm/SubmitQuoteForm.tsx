@@ -1,8 +1,15 @@
+import { Controller } from 'react-hook-form';
 import { PRICE_TYPE_LABELS, type RequestTask } from '@/core/domain/types';
 import { Button } from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { Select } from '@/shared/components/ui/Select';
 import { useSubmitQuoteForm } from './useSubmitQuoteForm';
 import styles from './SubmitQuoteForm.module.css';
+
+const PRICE_TYPE_OPTIONS = (['CONFIRMED', 'ESTIMATE', 'DIAGNOSTIC_VISIT'] as const).map((pt) => ({
+  value: pt,
+  label: PRICE_TYPE_LABELS[pt]
+}));
 
 export function SubmitQuoteForm({ requestId, tasks }: { requestId: string; tasks: RequestTask[] }) {
   const {
@@ -10,6 +17,7 @@ export function SubmitQuoteForm({ requestId, tasks }: { requestId: string; tasks
     selectedTaskIds,
     toggleTask,
     register,
+    control,
     errors,
     onSubmit,
     isPending,
@@ -44,11 +52,18 @@ export function SubmitQuoteForm({ requestId, tasks }: { requestId: string; tasks
           </div>
           <div className={styles.field}>
             <label htmlFor="quote-type">Tipo de monto</label>
-            <select id="quote-type" {...register('priceType')}>
-              {(['CONFIRMED', 'ESTIMATE', 'DIAGNOSTIC_VISIT'] as const).map((pt) => (
-                <option key={pt} value={pt}>{PRICE_TYPE_LABELS[pt]}</option>
-              ))}
-            </select>
+            <Controller
+              control={control}
+              name="priceType"
+              render={({ field }) => (
+                <Select
+                  id="quote-type"
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={PRICE_TYPE_OPTIONS}
+                />
+              )}
+            />
           </div>
         </div>
         <div className={styles.row}>

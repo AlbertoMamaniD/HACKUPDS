@@ -8,13 +8,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'favicon.svg'],
+      includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'favicon.svg', 'demo/*.jpg'],
       manifest: {
         name: 'Primera Chamba — Tarija',
         short_name: 'Primera Chamba',
         description: 'Solicita servicios, compara ofertas en Bs y elige quién te ayuda en Tarija.',
-        theme_color: '#1d4ed8',
-        background_color: '#f8fafc',
+        theme_color: '#a43716',
+        background_color: '#fffaf4',
         display: 'standalone',
         orientation: 'portrait-primary',
         lang: 'es-BO',
@@ -28,17 +28,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'primera-chamba-api',
-              networkTimeoutSeconds: 4,
-              expiration: { maxEntries: 30, maxAgeSeconds: 300 }
-            }
-          }
-        ]
+        navigateFallbackDenylist: [/^\/api\//]
       }
     })
   ],

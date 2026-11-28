@@ -104,7 +104,7 @@ describe('Domain rules - Primera Chamba', () => {
       ],
       {
         plumbing: 1,
-        electricity: 0,
+        electricity: 0, masonry: 0, video_editing: 0,
         cleaning: 0,
         moving: 0,
         errands: 0,

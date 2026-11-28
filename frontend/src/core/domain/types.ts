@@ -1,6 +1,8 @@
 export const SERVICE_CATEGORIES = [
   'plumbing',
   'electricity',
+  'masonry',
+  'video_editing',
   'cleaning',
   'moving',
   'errands',
@@ -17,6 +19,8 @@ export type ServiceCategory = (typeof SERVICE_CATEGORIES)[number];
 export const CATEGORY_LABELS: Record<ServiceCategory, string> = {
   plumbing: 'Plomería',
   electricity: 'Electricidad',
+  masonry: 'Albañilería',
+  video_editing: 'Edición de video',
   cleaning: 'Limpieza',
   moving: 'Mudanzas',
   errands: 'Mandados',
@@ -65,6 +69,10 @@ export interface DemoUser {
   role: 'CLIENT' | 'PROVIDER';
   zone: ServiceZone;
   avatarInitials: string;
+  demo?: boolean;
+  needsProfile?: boolean;
+  phone?: string | null;
+  photo?: string | null;
 }
 
 export interface RequestTask {

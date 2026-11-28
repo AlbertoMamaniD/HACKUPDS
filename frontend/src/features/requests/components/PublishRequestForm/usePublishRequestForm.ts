@@ -58,6 +58,7 @@ export function usePublishRequestForm() {
 
   return {
     register: form.register,
+    control: form.control,
     errors: form.formState.errors,
     isRemote,
     tasks: tasksArray.fields,

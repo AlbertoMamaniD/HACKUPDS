@@ -1,0 +1,78 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.page h1 {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  text-align: center;
+}
+
+.hint {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.options {
+  --role-ring: #dc5318;
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(7rem, 1fr));
+  gap: var(--space-3);
+}
+
+:global([data-theme='dark']) .options {
+  --role-ring: #ff8a32;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5.8vw, 2.6rem);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  text-align: center;
+  cursor: pointer;
+}
+
+.option::after {
+  position: absolute;
+  inset: 7px;
+  border: 2px solid var(--role-ring);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  transition: border-width var(--duration-fast) var(--ease-out-expo);
+  content: '';
+}
+
+.option + .option {
+  background: var(--color-surface-alt);
+}
+
+.option svg {
+  width: clamp(1.75rem, 7vw, 2.75rem);
+  height: auto;
+  color: var(--color-primary);
+}
+
+.option:enabled:hover::after {
+  border-width: 3px;
+}
+
+.option:disabled {
+  cursor: wait;
+  opacity: .7;
+}

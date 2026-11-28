@@ -32,6 +32,14 @@ npm install
 npm run dev
 ```
 
+## Entrada con Google y modo demo
+
+En local, abre [Primera Chamba](http://localhost:5173) y elige **Probar el modo demo** para explorar los dos roles con los datos de Tarija. Como trabajador puedes activar un boost de prueba de 24 horas y verlo en el directorio de empleador.
+
+Para habilitar cuentas reales, crea un cliente OAuth de tipo **Aplicación web** en Google Cloud. Registra `http://localhost:5173/api/v1/auth/google/callback` como URI de redirección autorizada y copia su ID y secreto en `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en `backend/.env`. Reinicia el backend. En despliegue, sirve la app y `/api` en el mismo origen HTTPS y apunta `CORS_ORIGIN` y `GOOGLE_REDIRECT_URI` a ese origen.
+
+Los avisos aparecen dentro de la app cuando hay solicitudes pendientes que coinciden con los oficios del trabajador. El boost es la única vía de monetización prevista. En la demo se prueba sin cobro y coloca los perfiles con la etiqueta **Patrocinado** al inicio del directorio.
+
 ## Verificación y pruebas
 
 En `backend/` y `frontend/`:

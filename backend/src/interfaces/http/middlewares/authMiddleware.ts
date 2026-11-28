@@ -18,10 +18,18 @@ export function signAuthToken(claims: AuthClaims, secret: string): string {
   return jwt.sign(claims, secret, { expiresIn: '24h' });
 }
 
+export function readCookie(req: Request, name: string): string | undefined {
+  const prefix = `${name}=`;
+  return req.headers.cookie?.split(';').map((value) => value.trim())
+    .find((value) => value.startsWith(prefix))?.slice(prefix.length);
+}
+
 function extractClaims(req: Request, secret: string): AuthClaims | undefined {
   const header = req.headers.authorization;
-  if (!header?.startsWith('Bearer ')) return undefined;
-  const token = header.slice('Bearer '.length).trim();
+  const token = header?.startsWith('Bearer ')
+    ? header.slice('Bearer '.length).trim()
+    : readCookie(req, 'chamba_session');
+  if (!token) return undefined;
   const decoded = jwt.verify(token, secret) as Partial<AuthClaims>;
   if (!decoded.sub || !decoded.name || !decoded.role) return undefined;
   return { sub: decoded.sub, name: decoded.name, role: decoded.role };

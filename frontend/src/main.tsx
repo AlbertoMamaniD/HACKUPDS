@@ -8,6 +8,7 @@ import '@/shared/styles/tokens/spacing.css';
 import '@/shared/styles/tokens/radius-shadows.css';
 import '@/shared/styles/tokens/motion.css';
 import '@/shared/styles/base.css';
+import '@/shared/styles/motion.css';
 import { App } from '@/app/App';
 
 registerSW({ immediate: true });

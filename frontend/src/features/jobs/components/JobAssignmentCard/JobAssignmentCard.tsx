@@ -56,21 +56,22 @@ export function JobAssignmentCard({
           {state.isCompleting ? 'Confirmando...' : 'Confirmar trabajo realizado'}
         </Button>
       )}
-      {isOwner && assignment.status === 'COMPLETED' && !state.reviewed && (
-        <form className={styles.reviewForm} onSubmit={state.submitReview}>
+      {isOwner && assignment.status === 'COMPLETED' && !state.reviewed && !assignment.rating && (
+        <form className={styles.reviewForm} onSubmit={state.submitReview} data-motion-enter>
           <div className={styles.ratingRow}>
-            <label htmlFor={`rate-${assignment.id}`}>Calificación</label>
-            <select
-              id={`rate-${assignment.id}`}
-              value={state.rating}
-              onChange={(e) => state.setRating(Number(e.target.value))}
-            >
-              {[5, 4, 3, 2, 1].map((n) => (
-                <option key={n} value={n}>{n} estrellas</option>
+            <fieldset className={styles.stars}>
+              <legend>Califica el trabajo</legend>
+              {[1, 2, 3, 4, 5].map((score) => (
+                <label key={score} className={styles.star}>
+                  <input type="radio" required name={`rating-${assignment.id}`}
+                    aria-label={`${score} ${score === 1 ? 'estrella' : 'estrellas'}`}
+                    checked={state.rating === score} onChange={() => state.setRating(score)} />
+                  <Star size={25} aria-hidden="true" fill={score <= state.rating ? 'currentColor' : 'none'} />
+                </label>
               ))}
-            </select>
+            </fieldset>
           </div>
-          <label htmlFor={`rev-${assignment.id}`} className={styles.label}>Reseña del servicio</label>
+          <label htmlFor={`rev-${assignment.id}`} className={styles.label}>Reseña del servicio (opcional)</label>
           <textarea
             id={`rev-${assignment.id}`}
             rows={2}
@@ -78,13 +79,13 @@ export function JobAssignmentCard({
             value={state.comment}
             onChange={(e) => state.setComment(e.target.value)}
           />
-          <Button type="submit" variant="secondary" disabled={state.isReviewing || state.comment.trim().length < 5}>
+          <Button type="submit" variant="secondary" disabled={state.isReviewing || state.rating === 0}>
             <Star size={16} aria-hidden="true" />
             {state.isReviewing ? 'Publicando...' : 'Publicar reseña'}
           </Button>
         </form>
       )}
-      {state.reviewed && <p className={styles.thanks}>Reseña registrada en la categoría del servicio.</p>}
+      {(state.reviewed || assignment.rating) && <p className={styles.thanks}>Calificación registrada: {assignment.rating ?? state.rating} de 5.</p>}
       {state.error && <p className={styles.error} role="alert">{state.error}</p>}
     </Card>
   );

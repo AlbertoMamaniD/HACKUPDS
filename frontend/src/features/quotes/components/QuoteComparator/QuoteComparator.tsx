@@ -46,7 +46,7 @@ export function QuoteComparator({ requestId, tasks, quotes, isOwner }: QuoteComp
           </div>
           <div className={styles.totalBox}>
             <span>Total seleccionado</span>
-            <strong>{formatBs(evaluation.totalBs)}</strong>
+            <strong key={evaluation.totalBs} data-motion-enter>{formatBs(evaluation.totalBs)}</strong>
           </div>
         </div>
         <div className={styles.taskPills}>
@@ -61,7 +61,7 @@ export function QuoteComparator({ requestId, tasks, quotes, isOwner }: QuoteComp
           })}
         </div>
         {isOwner && evaluation.selectedQuotes.length > 0 && (
-          <div className={styles.actions}>
+          <div className={styles.actions} data-motion-enter>
             <span className={styles.pendingInfo}>
               {evaluation.isCompleteCoverage
                 ? 'Todas las tareas cubiertas.'
@@ -77,7 +77,7 @@ export function QuoteComparator({ requestId, tasks, quotes, isOwner }: QuoteComp
         )}
         {submitError && <p className={styles.error} role="alert">{submitError}</p>}
       </Card>
-      <div className={styles.grid}>
+      <div className={styles.grid} data-motion-list>
         {pendingQuotes.map((quote) => (
           <QuoteCard
             key={quote.id}

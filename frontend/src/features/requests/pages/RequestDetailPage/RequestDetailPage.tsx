@@ -1,5 +1,5 @@
 import { ArrowLeft, Calendar, Lock, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ButtonLink } from '@/shared/components/ui/Button/ButtonLink';
 import { CATEGORY_LABELS } from '@/core/domain/types';
 import { JobAssignmentCard } from '@/features/jobs/components/JobAssignmentCard';
 import { QuoteComparator } from '@/features/quotes/components/QuoteComparator';
@@ -22,11 +22,11 @@ export function RequestDetailPage() {
   const { request, quotes, assignments } = detail;
 
   return (
-    <div className={styles.page}>
-      <Link to="/" className={styles.backLink}>
+    <div className={styles.page} data-motion-enter>
+      <ButtonLink to={isOwner ? '/mis-solicitudes' : isProvider ? '/prestador' : '/empleador'} className={styles.backLink}>
         <ArrowLeft size={16} aria-hidden="true" />
-        Volver a explorar
-      </Link>
+        Volver a las solicitudes
+      </ButtonLink>
 
       <Card className={styles.headerCard}>
         <div className={styles.badges}>
@@ -47,7 +47,7 @@ export function RequestDetailPage() {
       {assignments.length > 0 && (
         <section className={styles.section} aria-label="Trabajos contratados">
           <h2>Trabajos asignados</h2>
-          <div className={styles.assignGrid}>
+          <div className={styles.assignGrid} data-motion-list>
             {assignments.map((a) => (
               <JobAssignmentCard
                 key={a.id}
@@ -62,7 +62,9 @@ export function RequestDetailPage() {
         </section>
       )}
 
-      {isProvider && <SubmitQuoteForm requestId={request.id} tasks={request.tasks} />}
+      {isProvider && !isOwner && request.tasks.some(({ status }) => status === 'PENDING') && (
+        <SubmitQuoteForm requestId={request.id} tasks={request.tasks} />
+      )}
 
       <QuoteComparator requestId={request.id} tasks={request.tasks} quotes={quotes} isOwner={isOwner} />
     </div>

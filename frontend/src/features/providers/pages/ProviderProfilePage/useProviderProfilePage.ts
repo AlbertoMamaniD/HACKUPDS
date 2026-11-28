@@ -12,7 +12,8 @@ export function useProviderProfilePage() {
   const query = useQuery({
     queryKey: ['provider', id, category ?? 'all'],
     queryFn: () => marketplaceApi.getProviderProfile(id, category),
-    enabled: Boolean(id)
+    enabled: Boolean(id),
+    placeholderData: (data, previous) => previous?.queryKey[1] === id ? data : undefined
   });
 
   function selectCategory(next?: ServiceCategory) {
@@ -25,6 +26,7 @@ export function useProviderProfilePage() {
     category,
     selectCategory,
     isLoading: query.isLoading,
+    isLoadingReviews: query.isPlaceholderData,
     error: query.error instanceof Error ? query.error.message : null,
     refetch: () => void query.refetch()
   };

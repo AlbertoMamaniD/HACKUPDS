@@ -10,6 +10,19 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS registered_accounts (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  google_subject TEXT NOT NULL UNIQUE,
+  phone TEXT,
+  identity_fingerprint TEXT,
+  photo TEXT
+);
+
+CREATE TABLE IF NOT EXISTS demo_boosts (
+  provider_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS provider_profiles (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   display_name TEXT NOT NULL,
