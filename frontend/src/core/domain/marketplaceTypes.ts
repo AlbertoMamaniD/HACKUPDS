@@ -19,6 +19,8 @@ export interface ProviderSummary {
   headline: string;
   zone: ServiceZone;
   badgeLabel?: string;
+  avatarInitials?: string;
+  avatarUrl?: string;
   relevantRating: number | null;
   relevantReviewCount: number;
   relevantCompletedCount: number;
@@ -73,6 +75,8 @@ export interface ProviderProfileDetail {
     zone: ServiceZone;
     categories: ServiceCategory[];
     badgeLabel?: string;
+    avatarInitials?: string;
+    avatarUrl?: string;
     responseTimeMinutes: number;
   };
   focusCategory?: ServiceCategory;

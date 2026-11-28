@@ -6,6 +6,7 @@ export interface AuthContextValue {
   accounts: DemoUser[];
   isLoading: boolean;
   switchUser: (userId: string) => Promise<void>;
+  updateCurrentUser: (user: DemoUser) => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);

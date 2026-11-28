@@ -1,4 +1,6 @@
+import type { ImageStoragePort } from '../application/ports/ImageStoragePort.js';
 import { DemoAuthUseCases } from '../application/use-cases/auth/DemoAuthUseCases.js';
+import { UpdateUserAvatar } from '../application/use-cases/auth/UpdateUserAvatar.js';
 import { ConfirmJobCompletion } from '../application/use-cases/jobs/ConfirmJobCompletion.js';
 import { GetPilotMetrics } from '../application/use-cases/metrics/GetPilotMetrics.js';
 import { GetProviderProfile } from '../application/use-cases/providers/GetProviderProfile.js';
@@ -19,8 +21,21 @@ import {
 import { SqliteQuoteRepository } from '../infrastructure/repositories/SqliteQuoteRepository.js';
 import { SqliteRequestRepository } from '../infrastructure/repositories/SqliteRequestRepository.js';
 import { SqliteUserRepository } from '../infrastructure/repositories/SqliteUserRepository.js';
+import { CloudinaryImageStorage } from '../infrastructure/services/CloudinaryImageStorage.js';
+import { FallbackImageStorage } from '../infrastructure/services/FallbackImageStorage.js';
 
-/** Wires repositories, SQLite database, and application use cases. */
+function createImageStorage(env: AppEnv): ImageStoragePort {
+  if (env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET) {
+    return new CloudinaryImageStorage({
+      cloudName: env.CLOUDINARY_CLOUD_NAME,
+      apiKey: env.CLOUDINARY_API_KEY,
+      apiSecret: env.CLOUDINARY_API_SECRET
+    });
+  }
+  return new FallbackImageStorage();
+}
+
+/** Wires repositories, SQLite database, storage adapter, and application use cases. */
 export function buildContainer(env: AppEnv) {
   const db = createSqliteDatabase(env.SQLITE_PATH);
   seedTarijaDatabase(db);
@@ -30,10 +45,13 @@ export function buildContainer(env: AppEnv) {
   const jobs = new SqliteJobRepository(db);
   const reviews = new SqliteReviewRepository(db);
   const metrics = new SqlitePilotMetricRepository(db);
+  const imageStorage = createImageStorage(env);
   return {
     db,
     env,
+    imageStorage,
     demoAuth: new DemoAuthUseCases(users),
+    updateUserAvatar: new UpdateUserAvatar(users, imageStorage),
     listRequests: new ListRequests(requests),
     getRequestDetail: new GetRequestDetail(requests, quotes, jobs, users, reviews),
     createRequest: new CreateServiceRequest(requests, metrics),

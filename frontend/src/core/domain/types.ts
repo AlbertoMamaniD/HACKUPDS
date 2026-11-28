@@ -65,6 +65,7 @@ export interface DemoUser {
   role: 'CLIENT' | 'PROVIDER';
   zone: ServiceZone;
   avatarInitials: string;
+  avatarUrl?: string;
 }
 
 export interface RequestTask {

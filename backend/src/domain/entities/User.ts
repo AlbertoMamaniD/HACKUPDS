@@ -10,6 +10,7 @@ export interface User {
   role: AccountRole;
   zone: ServiceZone;
   avatarInitials: string;
+  avatarUrl?: string;
   createdAt: string;
 }
 
@@ -21,5 +22,7 @@ export interface ProviderProfile {
   zone: ServiceZone;
   categories: ServiceCategory[];
   badgeLabel?: string;
+  avatarInitials?: string;
+  avatarUrl?: string;
   responseTimeMinutes: number;
 }

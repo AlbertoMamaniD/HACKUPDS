@@ -39,6 +39,11 @@ export const marketplaceApi = {
       method: 'POST',
       body: JSON.stringify({ userId })
     }),
+  updateMyAvatar: (dataUri: string) =>
+    apiFetch<{ user: DemoUser; storageProvider: 'cloudinary' | 'local-fallback' }>('/api/v1/auth/me/avatar', {
+      method: 'PUT',
+      body: JSON.stringify({ dataUri })
+    }),
   listRequests: (category?: ServiceCategory) => {
     const query = category ? `?category=${encodeURIComponent(category)}` : '';
     return apiFetch<ServiceRequest[]>(`/api/v1/requests${query}`);

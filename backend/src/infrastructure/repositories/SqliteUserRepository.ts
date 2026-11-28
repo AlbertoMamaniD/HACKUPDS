@@ -11,6 +11,7 @@ interface UserRow {
   role: string;
   zone: string;
   avatar_initials: string;
+  avatar_url: string | null;
   created_at: string;
 }
 
@@ -34,6 +35,7 @@ function mapUser(row: UserRow): User {
     role: row.role as AccountRole,
     zone: row.zone as ServiceZone,
     avatarInitials: row.avatar_initials,
+    avatarUrl: row.avatar_url ?? undefined,
     createdAt: row.created_at
   };
 }
@@ -68,6 +70,13 @@ export class SqliteUserRepository implements UserRepository {
   async listDemoAccounts(): Promise<User[]> {
     const rows = this.db.prepare('SELECT * FROM users ORDER BY role ASC, name ASC').all() as unknown as UserRow[];
     return rows.map(mapUser);
+  }
+
+  async updateAvatar(userId: string, avatarUrl: string): Promise<User> {
+    this.db.prepare('UPDATE users SET avatar_url = ? WHERE id = ?').run(avatarUrl, userId);
+    const updated = await this.findById(userId);
+    if (!updated) throw new Error('User not found after avatar update');
+    return updated;
   }
 
   async findProviderProfile(userId: string): Promise<ProviderProfile | null> {

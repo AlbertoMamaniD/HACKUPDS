@@ -6,6 +6,7 @@ import { formatBs } from '@/shared/lib/formatBs';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { UserAvatar } from '@/shared/components/ui/UserAvatar';
 import { useQuoteCard } from './useQuoteCard';
 import styles from './QuoteCard.module.css';
 
@@ -26,11 +27,14 @@ export function QuoteCard({ quote, tasks, isSelected, isDisabled, canSelect, onT
   return (
     <Card selected={isSelected} className={styles.card}>
       <div className={styles.top}>
-        <div>
-          <Link to={`/prestadores/${provider.userId}?category=${primaryCategory}`} className={styles.providerLink}>
-            {provider.displayName}
-          </Link>
-          <p className={styles.headline}>{provider.headline}</p>
+        <div className={styles.providerIdentity}>
+          <UserAvatar name={provider.displayName} initials={provider.avatarInitials} avatarUrl={provider.avatarUrl} size="md" />
+          <div>
+            <Link to={`/prestadores/${provider.userId}?category=${primaryCategory}`} className={styles.providerLink}>
+              {provider.displayName}
+            </Link>
+            <p className={styles.headline}>{provider.headline}</p>
+          </div>
         </div>
         <div className={styles.priceBlock}>
           <strong className={styles.price}>{formatBs(quote.totalBs)}</strong>

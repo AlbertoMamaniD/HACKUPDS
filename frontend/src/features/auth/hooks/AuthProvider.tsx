@@ -15,6 +15,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setCurrentUser(result.user);
   }, []);
 
+  const updateCurrentUser = useCallback((updated: DemoUser) => {
+    setCurrentUser(updated);
+    setAccounts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+  }, []);
+
   useEffect(() => {
     let active = true;
     marketplaceApi
@@ -40,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ currentUser, accounts, isLoading, switchUser }}>
+    <AuthContext.Provider value={{ currentUser, accounts, isLoading, switchUser, updateCurrentUser }}>
       {children}
     </AuthContext.Provider>
   );

@@ -37,6 +37,8 @@ export interface ProviderSummaryDto {
   headline: string;
   zone: ServiceZone;
   badgeLabel?: string;
+  avatarInitials: string;
+  avatarUrl?: string;
   relevantRating: number | null;
   relevantReviewCount: number;
   relevantCompletedCount: number;

@@ -6,6 +6,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { AuthContext } from '@/features/auth/hooks/authContext';
 import { PilotMetricsPage } from '@/features/pilot-metrics/pages/PilotMetricsPage';
 import { ProviderProfilePage } from '@/features/providers/pages/ProviderProfilePage';
 import { PublishRequestForm } from '@/features/requests/components/PublishRequestForm';
@@ -69,9 +70,18 @@ afterAll(() => server.close());
 
 function withProviders(ui: React.ReactNode, initialPath = '/') {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const authValue = {
+    currentUser: null,
+    accounts: [],
+    isLoading: false,
+    switchUser: async () => undefined,
+    updateCurrentUser: () => undefined
+  };
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter initialEntries={[initialPath]}>{ui}</MemoryRouter>
+      <AuthContext.Provider value={authValue}>
+        <MemoryRouter initialEntries={[initialPath]}>{ui}</MemoryRouter>
+      </AuthContext.Provider>
     </QueryClientProvider>
   );
 }

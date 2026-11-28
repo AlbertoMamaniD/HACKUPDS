@@ -9,8 +9,9 @@ Flujo de dependencias estricto: `domain` ← `application` ← `infrastructure` 
 - **`domain/`**: entidades (`ServiceRequest`, `RequestTask`, `Quote`, `JobAssignment`, `Review`, `ProviderProfile`, `PilotMetricEvent`), value objects (`MoneyBs`, `PriceType`, `ServiceCategory`, `CoverageScope`) y errores de dominio (`OverlappingTaskError`, `NotFoundError`, `ValidationError`, `ForbiddenError`, `ConflictError`). Cero dependencias externas.
 - **`application/`**: puertos (`RequestRepository`, `QuoteRepository`, `JobRepository`, `ReviewRepository`, `ProviderRepository`, `PilotMetricRepository`, `UserRepository`) y casos de uso puros por feature (`requests`, `quotes`, `jobs`, `providers`, `reviews`, `metrics`, `auth`).
 - **`infrastructure/`**:
-  - `database/`: SQLite (`node:sqlite` / `better-sqlite3`) con migración automática de esquema y **seed** de Tarija al arrancar si la base está vacía.
-  - `repositories/`: implementaciones SQLite (y repositorios en memoria/SQLite `:memory:` para tests rápidos).
+  - `database/`: SQLite (`node:sqlite`) con migración automática de esquema y **seed** de Tarija al arrancar.
+  - `repositories/`: implementaciones SQLite (y `:memory:` para tests rápidos).
+  - `services/`: `ImageStoragePort` desacoplado con `CloudinaryImageStorage` (subida firmada REST v1_1 cuando existen credenciales `CLOUDINARY_*`) y `FallbackImageStorage` para desarrollo local sin llaves externas.
   - `config/`: validación de entorno con Zod (`env.ts`).
 - **`interfaces/http/`**: rutas Express, validación Zod en el borde, controladores delgados, presenters (ocultan `exactAddress` a prestadores sin oferta aceptada) y `errorHandler` centralizado (`{ error: { code, message, details? } }`).
 
@@ -20,6 +21,7 @@ Flujo de dependencias estricto: `domain` ← `application` ← `infrastructure` 
 |---|---|---|
 | `GET` | `/health` | Estado del servicio y DB |
 | `GET` / `POST` | `/auth/demo-accounts`, `/auth/switch` | Cuentas demo y cambio de sesión/rol |
+| `PUT` / `GET` | `/auth/me/avatar`, `/auth/storage-status` | Subida de foto de perfil vía `ImageStoragePort` (Cloudinary/fallback) |
 | `GET` / `POST` | `/requests` | Listar solicitudes (filtro categoría/zona) o publicar nueva |
 | `GET` | `/requests/:id` | Detalle de solicitud, tareas y ofertas (privacidad en `exactAddress`) |
 | `POST` | `/requests/:id/quotes` | Enviar cotización (integral o por tareas, desglose y tipo de monto) |

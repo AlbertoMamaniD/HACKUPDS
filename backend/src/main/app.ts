@@ -17,7 +17,7 @@ export function buildApp(container: AppContainer) {
   const logger = pino({ level: container.env.LOG_LEVEL });
   app.use(helmet());
   app.use(cors({ origin: container.env.CORS_ORIGIN.split(',').map((o) => o.trim()) }));
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '4mb' }));
   if (container.env.NODE_ENV !== 'test') {
     app.use(rateLimit({ windowMs: 60_000, max: 300 }));
   }
@@ -25,7 +25,15 @@ export function buildApp(container: AppContainer) {
   app.get('/health', (_req, res) => {
     res.json({ data: { status: 'ok', service: 'primera-chamba-api' } });
   });
-  app.use('/api/v1/auth', createAuthRouter(container.demoAuth, container.env.JWT_SECRET));
+  app.use(
+    '/api/v1/auth',
+    createAuthRouter(
+      container.demoAuth,
+      container.updateUserAvatar,
+      container.imageStorage.providerName,
+      container.env.JWT_SECRET
+    )
+  );
   app.use(
     '/api/v1/requests',
     createRequestRouter({

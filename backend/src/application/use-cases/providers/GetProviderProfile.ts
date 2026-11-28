@@ -22,23 +22,22 @@ export class GetProviderProfile {
   ) {}
 
   async execute(providerId: string, focusCategory?: ServiceCategory): Promise<ProviderProfileDetail> {
-    const profile = await this.users.findProviderProfile(providerId);
+    const [profile, user] = await Promise.all([
+      this.users.findProviderProfile(providerId),
+      this.users.findById(providerId)
+    ]);
     if (!profile) throw new NotFoundError('Prestador no encontrado.');
     const [allReviews, completedByCategory] = await Promise.all([
       this.reviews.listByProviderId(providerId),
       this.reviews.countCompletedByProviderCategory(providerId)
     ]);
-    const prioritizedReviews = focusCategory
-      ? allReviews.filter((r) => r.category === focusCategory)
-      : allReviews;
-    const otherReviews = focusCategory
-      ? allReviews.filter((r) => r.category !== focusCategory)
-      : [];
+    const prioritizedReviews = focusCategory ? allReviews.filter((r) => r.category === focusCategory) : allReviews;
+    const otherReviews = focusCategory ? allReviews.filter((r) => r.category !== focusCategory) : [];
     const overallRating = allReviews.length
       ? Math.round((allReviews.reduce((s, r) => s + r.rating, 0) / allReviews.length) * 10) / 10
       : null;
     return {
-      profile,
+      profile: { ...profile, avatarInitials: user?.avatarInitials, avatarUrl: user?.avatarUrl },
       focusCategory,
       prioritizedReviews,
       otherReviews,

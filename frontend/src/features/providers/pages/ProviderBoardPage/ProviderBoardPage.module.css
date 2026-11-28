@@ -41,6 +41,23 @@
   color: var(--color-text);
 }
 
+.profileBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.profileLink {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr;

@@ -28,6 +28,8 @@ export function buildProviderSummary(
     headline: profile.headline,
     zone: profile.zone,
     badgeLabel: profile.badgeLabel,
+    avatarInitials: profile.avatarInitials ?? profile.displayName.slice(0, 2).toUpperCase(),
+    avatarUrl: profile.avatarUrl,
     relevantRating: averageRating(relevantReviews),
     relevantReviewCount: relevantReviews.length,
     relevantCompletedCount,

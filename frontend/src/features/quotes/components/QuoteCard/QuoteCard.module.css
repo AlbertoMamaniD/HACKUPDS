@@ -11,6 +11,13 @@
   gap: var(--space-3);
 }
 
+.providerIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 .providerLink {
   font-family: var(--font-display);
   font-weight: 700;

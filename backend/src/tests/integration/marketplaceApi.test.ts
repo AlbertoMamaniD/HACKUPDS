@@ -135,6 +135,40 @@ describe('Primera Chamba API integration', () => {
     expect((profileRes.body.data as { prioritizedReviews: unknown[] }).prioritizedReviews.length).toBeGreaterThanOrEqual(3);
   });
 
+  it('updates provider avatar via decoupled storage port and exposes it on profile and quotes', async () => {
+    const app = setup();
+    const statusRes = await invokeApp(app, { method: 'GET', path: '/api/v1/auth/storage-status' });
+    expect(statusRes.status).toBe(200);
+    expect((statusRes.body.data as { provider: string }).provider).toBe('local-fallback');
+
+    const provToken = await loginAs(app, 'prov-mateo');
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const invalidRes = await invokeApp(app, {
+      method: 'PUT',
+      path: '/api/v1/auth/me/avatar',
+      headers: { Authorization: `Bearer ${provToken}` },
+      body: { dataUri: 'not-an-image-uri-at-all-validation-check' }
+    });
+    expect(invalidRes.status).toBe(400);
+
+    const uploadRes = await invokeApp(app, {
+      method: 'PUT',
+      path: '/api/v1/auth/me/avatar',
+      headers: { Authorization: `Bearer ${provToken}` },
+      body: { dataUri: tinyPng }
+    });
+    expect(uploadRes.status).toBe(200);
+    expect((uploadRes.body.data as { user: { avatarUrl?: string } }).user.avatarUrl).toBe(tinyPng);
+
+    const profileRes = await invokeApp(app, { method: 'GET', path: '/api/v1/providers/prov-mateo' });
+    expect((profileRes.body.data as { profile: { avatarUrl?: string } }).profile.avatarUrl).toBe(tinyPng);
+
+    const reqRes = await invokeApp(app, { method: 'GET', path: '/api/v1/requests/req-paquete-tarija' });
+    const quotes = (reqRes.body.data as { quotes: Array<{ providerId: string; provider: { avatarUrl?: string } }> }).quotes;
+    const mateoQuote = quotes.find((q) => q.providerId === 'prov-mateo');
+    expect(mateoQuote?.provider.avatarUrl).toBe(tinyPng);
+  });
+
   it('creates a new request, submits a quote, and validates auth & input boundaries', async () => {
     const app = setup();
     const unauth = await invokeApp(app, { method: 'POST', path: '/api/v1/requests', body: { title: 'Test' } });

@@ -4,7 +4,7 @@ import { NotFoundError } from '../../../domain/errors/DomainError.js';
 
 export type PublicUserDto = Omit<User, 'passwordHash'>;
 
-function toPublicUser(user: User): PublicUserDto {
+export function toPublicUser(user: User): PublicUserDto {
   return {
     id: user.id,
     name: user.name,
@@ -12,6 +12,7 @@ function toPublicUser(user: User): PublicUserDto {
     role: user.role,
     zone: user.zone,
     avatarInitials: user.avatarInitials,
+    avatarUrl: user.avatarUrl,
     createdAt: user.createdAt
   };
 }

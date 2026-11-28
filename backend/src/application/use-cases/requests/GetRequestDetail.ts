@@ -34,16 +34,18 @@ export class GetRequestDetail {
     const quotes = await Promise.all(
       rawQuotes.map(async (quote) => {
         const categories = request.tasks.filter((t) => quote.taskIds.includes(t.id)).map((t) => t.category);
-        const [profile, allReviews, completed] = await Promise.all([
+        const [profile, user, allReviews, completed] = await Promise.all([
           this.users.findProviderProfile(quote.providerId),
+          this.users.findById(quote.providerId),
           this.reviews.listByProviderId(quote.providerId),
           this.reviews.countCompletedByProviderCategory(quote.providerId)
         ]);
         const fallback = profile ?? {
-          userId: quote.providerId, displayName: 'Prestador', headline: 'Servicios puntuales',
+          userId: quote.providerId, displayName: user?.name ?? 'Prestador', headline: 'Servicios puntuales',
           bio: '', zone: request.zone, categories: [], responseTimeMinutes: 30
         };
-        return { ...quote, provider: buildProviderSummary(fallback, allReviews, completed, categories) };
+        const enrichedProfile = { ...fallback, avatarInitials: user?.avatarInitials, avatarUrl: user?.avatarUrl };
+        return { ...quote, provider: buildProviderSummary(enrichedProfile, allReviews, completed, categories) };
       })
     );
     return { request, quotes, assignments };
