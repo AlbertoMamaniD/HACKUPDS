@@ -1,0 +1,5 @@
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}

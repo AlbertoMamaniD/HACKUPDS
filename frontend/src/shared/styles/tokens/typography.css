@@ -1,0 +1,15 @@
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.03rem);
+  --text-lg: clamp(1.1rem, 1.04rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.7vw, 1.65rem);
+  --text-2xl: clamp(1.55rem, 1.3rem + 1.3vw, 2.25rem);
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+}

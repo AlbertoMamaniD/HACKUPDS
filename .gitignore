@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+backend/data/
+frontend/dev-dist/
+playwright-report/
+test-results/
+.DS_Store

@@ -1,0 +1,1 @@
+export { ProviderBoardPage } from './ProviderBoardPage';
