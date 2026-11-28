@@ -20,7 +20,7 @@ export function PilotMetricsPage() {
         </p>
       </div>
 
-      <section className={styles.grid} aria-label="Indicadores del piloto">
+      <section className={styles.grid} aria-label="Indicadores del piloto" data-motion-list>
         <Card className={styles.kpi}>
           <span>Solicitudes publicadas</span>
           <strong>{metrics.totalRequests}</strong>

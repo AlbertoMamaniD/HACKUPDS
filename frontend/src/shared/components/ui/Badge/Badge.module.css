@@ -8,6 +8,8 @@
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
 }
 
 .neutral {

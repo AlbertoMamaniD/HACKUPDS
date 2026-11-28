@@ -56,6 +56,7 @@ export interface JobAssignment {
   status: 'ACTIVE' | 'COMPLETED';
   createdAt: string;
   completedAt?: string;
+  rating?: number;
 }
 
 export interface RequestDetail {
@@ -65,6 +66,7 @@ export interface RequestDetail {
 }
 
 export interface ProviderProfileDetail {
+  contact?: { phone: string | null; photo: string | null };
   profile: {
     userId: string;
     displayName: string;

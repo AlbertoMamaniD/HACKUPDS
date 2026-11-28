@@ -50,6 +50,34 @@
   border-top: 1px solid var(--color-border);
 }
 
+.stars {
+  display: flex;
+  gap: .2rem;
+}
+
+.stars legend { font-weight: 700; }
+
+.star {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--color-accent);
+}
+
+.star input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.star:focus-within {
+  outline: 2px solid var(--color-primary);
+  border-radius: 8px;
+}
+
 .ratingRow {
   display: flex;
   align-items: center;

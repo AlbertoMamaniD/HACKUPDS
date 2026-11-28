@@ -11,6 +11,7 @@ export interface EngagementRouterDeps {
   confirmCompletion: ConfirmJobCompletion;
   createReview: CreateReview;
   getProviderProfile: GetProviderProfile;
+  getProviderContact: (id: string) => { phone: string | null; photo: string | null } | undefined;
   getPilotMetrics: GetPilotMetrics;
   jwtSecret: string;
 }
@@ -50,7 +51,10 @@ export function createEngagementRouter(deps: EngagementRouterDeps): Router {
   router.get('/providers/:id', async (req, res, next) => {
     try {
       const category = req.query.category as ServiceCategory | undefined;
-      res.json({ data: await deps.getProviderProfile.execute(String(req.params.id), category) });
+      const id = String(req.params.id);
+      const profile = await deps.getProviderProfile.execute(id, category);
+      const contact = (req as AuthenticatedRequest).user ? deps.getProviderContact(id) : undefined;
+      res.json({ data: { ...profile, contact } });
     } catch (err) {
       next(err);
     }

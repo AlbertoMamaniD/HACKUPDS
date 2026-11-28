@@ -1,0 +1,111 @@
+:where(button, a[href], input, select, textarea, summary) {
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    opacity var(--duration-fast) var(--ease-out-expo),
+    scale var(--duration-fast) var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:enabled, summary, [data-motion-press]):active {
+    scale: .98;
+  }
+
+  :where([data-motion-enter], [data-motion-list] > :nth-child(-n + 6), [role='alert'], [role='status']) {
+    animation: chamba-item-in var(--duration-base) var(--ease-out-expo) backwards;
+  }
+
+  :where([data-motion-list] > :nth-child(n + 2)) {
+    animation-delay: var(--duration-stagger);
+  }
+
+  :where([data-motion-list] > :nth-child(n + 3)) {
+    animation-delay: calc(2 * var(--duration-stagger));
+  }
+
+  :where([data-motion-list] > :nth-child(n + 4)) {
+    animation-delay: calc(3 * var(--duration-stagger));
+  }
+
+  :where([data-motion-list] > :nth-child(-n + 6):focus-within) {
+    animation: none;
+  }
+
+  ::view-transition-group(chamba-screen) {
+    animation-duration: var(--duration-view);
+    animation-timing-function: var(--ease-out-expo);
+  }
+
+  ::view-transition-group(chamba-nav) {
+    z-index: 20;
+    animation: none;
+  }
+
+  ::view-transition-old(chamba-nav) {
+    display: none;
+  }
+
+  ::view-transition-new(chamba-nav) {
+    animation: none;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    display: none;
+  }
+
+  ::view-transition-new(root),
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  ::view-transition-old(chamba-screen) {
+    animation: chamba-screen-out var(--duration-exit) var(--ease-in-motion) both;
+  }
+
+  ::view-transition-new(chamba-screen) {
+    animation: chamba-screen-in var(--duration-view) var(--ease-out-expo) both;
+  }
+
+  ::view-transition-old(chamba-screen),
+  ::view-transition-new(chamba-screen) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(chamba-screen.chamba-detail) {
+    --chamba-slide: 0px;
+    --chamba-rise: 12px;
+  }
+
+  ::view-transition-new(chamba-screen.chamba-tab) {
+    --chamba-slide: 10px;
+    --chamba-rise: 0px;
+  }
+
+  @keyframes chamba-screen-in {
+    from { opacity: 0; transform: translate(var(--chamba-slide, 0px), var(--chamba-rise, 6px)); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+
+  @keyframes chamba-screen-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes chamba-item-in {
+    from { opacity: .15; translate: 0 5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

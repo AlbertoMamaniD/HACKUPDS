@@ -65,6 +65,7 @@ export function useSubmitQuoteForm(requestId: string, tasks: RequestTask[]) {
     selectedTaskIds,
     toggleTask,
     register: form.register,
+    control: form.control,
     errors: form.formState.errors,
     onSubmit,
     isPending: mutation.isPending,

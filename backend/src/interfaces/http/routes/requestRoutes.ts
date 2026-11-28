@@ -2,6 +2,7 @@ import { Router } from 'express';
 import type { CreateServiceRequest } from '../../../application/use-cases/requests/CreateServiceRequest.js';
 import type { GetRequestDetail } from '../../../application/use-cases/requests/GetRequestDetail.js';
 import type { ListRequests } from '../../../application/use-cases/requests/ListRequests.js';
+import { ForbiddenError } from '../../../domain/errors/DomainError.js';
 import type { RequestStatus } from '../../../domain/entities/ServiceRequest.js';
 import type { ServiceCategory, ServiceZone } from '../../../domain/value-objects/ServiceCategory.js';
 import { requireAuth, type AuthenticatedRequest } from '../middlewares/authMiddleware.js';
@@ -51,6 +52,7 @@ export function createRequestRouter(deps: RequestRouterDeps): Router {
 
   router.post('/', requireAuth(deps.jwtSecret), async (req: AuthenticatedRequest, res, next) => {
     try {
+      if (req.user!.role !== 'CLIENT') throw new ForbiddenError('Entra como empleador para publicar una solicitud.');
       const body = createRequestSchema.parse(req.body);
       const created = await deps.createRequest.execute({
         ...body,

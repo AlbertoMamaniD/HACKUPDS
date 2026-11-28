@@ -1,4 +1,5 @@
 import { UserCheck } from 'lucide-react';
+import { Select } from '@/shared/components/ui/Select';
 import { useAccountSwitcher } from './useAccountSwitcher';
 import styles from './AccountSwitcher.module.css';
 
@@ -12,19 +13,18 @@ export function AccountSwitcher() {
       <label htmlFor="demo-account-select" className={styles.srOnly}>
         Cambiar cuenta de demostración
       </label>
-      <select
+      <Select
         id="demo-account-select"
+        compact
         className={styles.select}
         value={currentUser.id}
         disabled={switching}
-        onChange={(e) => void handleChange(e.target.value)}
-      >
-        {accounts.map((acc) => (
-          <option key={acc.id} value={acc.id}>
-            {acc.name} ({acc.role === 'CLIENT' ? 'Cliente' : 'Prestador'})
-          </option>
-        ))}
-      </select>
+        onValueChange={(val) => void handleChange(val)}
+        options={accounts.map((acc) => ({
+          value: acc.id,
+          label: `${acc.name} (${acc.role === 'CLIENT' ? 'Cliente' : 'Prestador'})`
+        }))}
+      />
     </div>
   );
 }

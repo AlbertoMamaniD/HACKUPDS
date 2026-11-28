@@ -11,16 +11,25 @@
   gap: var(--space-3);
 }
 
-.providerLink {
+.provider {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.portrait {
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.providerName {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-base);
   color: var(--color-text);
-  text-decoration: none;
-}
-
-.providerLink:hover {
-  color: var(--color-primary);
+  overflow-wrap: anywhere;
 }
 
 .headline {
