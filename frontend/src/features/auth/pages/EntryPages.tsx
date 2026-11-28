@@ -1,58 +1,51 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, BriefcaseBusiness, Camera, MapPin, UsersRound } from 'lucide-react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrandShovel } from '@/shared/components/ui/BrandShovel/BrandShovel';
 import { useAuth } from '../hooks/useAuth';
+import { useLoginPage } from './useLoginPage';
 import styles from '@/shared/styles/marketplace.module.css';
+import loginStyles from './LoginPage.module.css';
+import roleStyles from './RolePage.module.css';
 
 export function LoginPage() {
-  const { accounts, demoEnabled, googleEnabled, error, switchUser } = useAuth();
+  const { logo, pending, failure, error, demoEnabled, googleEnabled, canEnterDemo, enterDemo, enterGoogle } = useLoginPage();
   const [params] = useSearchParams();
-  const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState('');
-  const navigate = useNavigate();
-
-  async function enterDemo() {
-    const demo = accounts.find(({ id }) => id === 'client-lucia') ?? accounts[0];
-    if (!demo) return;
-    setBusy(true);
-    setFailure('');
-    try {
-      await switchUser(demo.id);
-      navigate('/', { replace: true });
-    } catch {
-      setFailure('No pudimos abrir la demo. Vuelve a intentarlo.');
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
-    <main className={styles.login}>
-      <div className={styles.loginHero}>
-        <img className={styles.brandMark} src="/favicon.svg" alt="" width={56} height={56} />
-        <strong>Primera Chamba</strong>
-        <h1>La chamba<br />está cerca.</h1>
-        <span><MapPin size={17} /> Tarija, Bolivia</span>
+    <main className={loginStyles.page}>
+      <div className={loginStyles.brand} data-motion-enter>
+        <BrandShovel ref={logo} className={loginStyles.logo} size={144} />
+        <div className={loginStyles.wordmark}>
+          <h1>Primera Chamba</h1>
+          <p>La chamba está cerca.</p>
+        </div>
+        <span className={loginStyles.location}><MapPin size={16} aria-hidden="true" /> Tarija, Bolivia</span>
       </div>
-      <section className={styles.loginActions}>
-        <h2>Entra a Primera Chamba</h2>
-        <p>Encuentra a quien te dé una mano u ofrece lo que sabes hacer.</p>
-        {googleEnabled ? (
-          <a className={styles.google} href="/api/v1/auth/google">
-            <span aria-hidden="true">G</span> Continuar con Google <ArrowRight size={18} />
-          </a>
-        ) : (
-          <>
-            <button className={styles.google} disabled><span aria-hidden="true">G</span> Continuar con Google</button>
-            <p className={styles.small}>El acceso con Google aún no está configurado.</p>
-          </>
-        )}
-        {demoEnabled && <button className={styles.secondary} disabled={busy || !accounts.length} onClick={enterDemo}>
-          {busy ? 'Abriendo demo…' : 'Probar el modo demo'}
-        </button>}
-        {(error || failure || params.get('acceso') === 'google') && (
-          <p role="alert" className={styles.error}>{error || failure || 'No pudimos iniciar sesión con Google. Inténtalo de nuevo.'}</p>
-        )}
+      <section className={loginStyles.access} aria-labelledby="login-heading" data-motion-enter>
+        <div className={loginStyles.accessContent}>
+          <h2 id="login-heading">Entra a Primera Chamba</h2>
+          <p className={loginStyles.description}>Encuentra a quien te dé una mano u ofrece lo que sabes hacer.</p>
+          <div className={loginStyles.actions} aria-busy={pending !== null}>
+            {googleEnabled ? (
+              <a className={loginStyles.google} href="/api/v1/auth/google" onClick={(event) => void enterGoogle(event)}
+                aria-disabled={pending !== null}>
+                {pending === 'google' ? 'Abriendo Google…' : 'Continuar con Google'} <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            ) : (
+              <>
+                <button className={loginStyles.google} disabled>Continuar con Google</button>
+                <p className={loginStyles.message}>El acceso con Google aún no está configurado.</p>
+              </>
+            )}
+            {demoEnabled && <button className={loginStyles.demo} disabled={pending !== null || !canEnterDemo} onClick={enterDemo}>
+              {pending === 'demo' ? 'Abriendo demo…' : 'Probar el modo demo'}
+            </button>}
+            {(error || failure || params.get('acceso') === 'google') && (
+              <p role="alert" className={styles.error}>{error || failure || 'No pudimos iniciar sesión con Google. Inténtalo de nuevo.'}</p>
+            )}
+          </div>
+        </div>
       </section>
     </main>
   );
@@ -163,22 +156,19 @@ export function RolePage() {
   }
 
   return (
-    <section className={styles.rolePage}>
-      <div className={styles.hero}>
-        <h1>¿Qué chamba toca hoy?</h1>
-        <p>{boost ? 'Entra como trabajador para activar el boost de prueba de 24 horas.' :
-          `Hola, ${currentUser.name.split(' ')[0]}. Elige cómo quieres usar Primera Chamba.`}</p>
+    <section className={roleStyles.page} aria-labelledby="role-heading">
+      <div>
+        <h1 id="role-heading">¿Qué toca hoy?</h1>
+        {boost && <p className={roleStyles.hint}>Elige trabajador para activar tu boost.</p>}
       </div>
-      <div className={styles.roles}>
-        <button className={styles.role} onClick={() => void choose('CLIENT')} disabled={busy}>
-          <UsersRound size={26} />
-          <span><strong>Soy empleador</strong><small>Necesito una mano con una chamba.</small></span>
-          <ArrowRight size={20} />
+      <div className={roleStyles.options} aria-busy={busy} data-motion-list>
+        <button className={roleStyles.option} onClick={() => void choose('CLIENT')} disabled={busy}>
+          <UsersRound aria-hidden="true" />
+          Soy empleador
         </button>
-        <button className={styles.role} onClick={() => void choose('PROVIDER')} disabled={busy}>
-          <BriefcaseBusiness size={26} />
-          <span><strong>Soy trabajador</strong><small>¡Tengo oficio y busco chamba!</small></span>
-          <ArrowRight size={20} />
+        <button className={roleStyles.option} onClick={() => void choose('PROVIDER')} disabled={busy}>
+          <BriefcaseBusiness aria-hidden="true" />
+          Soy trabajador
         </button>
       </div>
       {failure && <p className={styles.error} role="alert">{failure}</p>}

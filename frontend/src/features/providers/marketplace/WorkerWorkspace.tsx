@@ -1,13 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { startTransition, useDeferredValue, useEffect, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Bell, BriefcaseBusiness, Megaphone, Pencil } from 'lucide-react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { ButtonLink } from '@/shared/components/ui/Button/ButtonLink';
 import { CATEGORY_LABELS, SERVICE_CATEGORIES, TARIJA_ZONES, type ServiceCategory, type ServiceZone } from '@/core/domain/types';
 import { accountApi, type Services } from '@/core/infrastructure/accountApi';
 import { ApiRequestError } from '@/core/infrastructure/httpClient';
 import { marketplaceApi } from '@/core/infrastructure/marketplaceApi';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { RequestCard } from '@/features/requests/components/RequestCard';
+import { Select } from '@/shared/components/ui/Select';
 import { StateFeedback } from '@/shared/components/ui/StateFeedback';
 import styles from '@/shared/styles/marketplace.module.css';
 
@@ -37,9 +39,12 @@ function ServicesForm({ services, zone, onSave, onCancel, pending }: {
         placeholder="Ej. Instalaciones eléctricas a domicilio" defaultValue={services?.headline} /></label>
       <label>Cuéntanos qué puedes hacer<textarea name="bio" required minLength={12} maxLength={500}
         rows={3} placeholder="Ej. Reparo enchufes e instalo luminarias." defaultValue={services?.bio} /></label>
-      <label>Zona<select name="zone" defaultValue={services?.zone ?? zone}>
-        {TARIJA_ZONES.map((item) => <option key={item}>{item}</option>)}
-      </select></label>
+      <label>Zona<Select
+        name="zone"
+        aria-label="Zona"
+        defaultValue={services?.zone ?? zone}
+        options={TARIJA_ZONES.map((item) => ({ value: item, label: item }))}
+      /></label>
       <fieldset className={styles.checks}>
         <legend>Tus oficios</legend>
         {SERVICE_CATEGORIES.map((item) => (
@@ -70,6 +75,7 @@ export function WorkerWorkspace() {
   const seenKey = 'primera_chamba_seen_' + id;
   const [seen, setSeen] = useState(() => new Set((localStorage.getItem(seenKey) ?? '').split(',').filter(Boolean)));
   const [filter, setFilter] = useState<ServiceCategory | ''>('');
+  const visibleFilter = useDeferredValue(filter);
   const [editing, setEditing] = useState(false);
   const profile = useQuery({
     queryKey: ['worker-services', id],
@@ -114,7 +120,7 @@ export function WorkerWorkspace() {
   );
   const unread = matching.filter(({ id: requestId }) => !seen.has(requestId)).length;
   const visible = notices ? matching : available.filter(({ tasks }) =>
-    !filter || tasks.some(({ status, category }) => status === 'PENDING' && category === filter)
+    !visibleFilter || tasks.some(({ status, category }) => status === 'PENDING' && category === visibleFilter)
   );
 
   function markSeen() {
@@ -133,7 +139,7 @@ export function WorkerWorkspace() {
         <p>Publica tus oficios para aparecer en el directorio y recibir avisos de chambas que encajen contigo.</p>
         {save.isError && <p className={styles.error} role="alert">{save.error.message}</p>}
         <ServicesForm services={profile.data ?? undefined} zone={currentUser!.zone} pending={save.isPending}
-          onSave={(data) => save.mutate(data)} onCancel={profile.data ? () => setEditing(false) : undefined} />
+            onSave={(data) => save.mutate(data)} onCancel={profile.data ? () => startTransition(() => setEditing(false)) : undefined} />
       </section>
     );
   }
@@ -142,7 +148,7 @@ export function WorkerWorkspace() {
     <div className={styles.flow}>
       <section className={styles.hero}>
         <div><h1>Aquí hay chamba.</h1><p>Explora solicitudes o revisa las que coinciden con tus oficios.</p></div>
-        <button className={styles.darkButton} onClick={() => setEditing(true)}><Pencil size={17} /> Mis servicios</button>
+        <button className={styles.darkButton} onClick={() => startTransition(() => setEditing(true))}><Pencil size={17} /> Mis servicios</button>
       </section>
       <nav className={styles.tabs} aria-label="Trabajos y avisos">
         <button aria-pressed={!notices} onClick={() => setParams({})}><BriefcaseBusiness size={18} /> Trabajos</button>
@@ -154,17 +160,22 @@ export function WorkerWorkspace() {
           {notices ? (
             unread > 0 && <button className={styles.secondary} onClick={markSeen}>Marcar como leídos</button>
           ) : <label className={styles.sort}>Oficio
-            <select value={filter} onChange={(event) => setFilter(event.target.value as ServiceCategory | '')}>
-              <option value="">Todos los oficios</option>
-              {SERVICE_CATEGORIES.map((item) => <option key={item} value={item}>{CATEGORY_LABELS[item]}</option>)}
-            </select>
+            <Select
+              aria-label="Oficio"
+              value={filter}
+              onValueChange={(value) => setFilter(value as ServiceCategory | '')}
+              options={[
+                { value: '', label: 'Todos los oficios' },
+                ...SERVICE_CATEGORIES.map((item) => ({ value: item, label: CATEGORY_LABELS[item] }))
+              ]}
+            />
           </label>}
         </div>
         {jobs.isPending && <StateFeedback kind="loading" title="Buscando chambas…" />}
         {jobs.isError && <StateFeedback kind="error" title="No pudimos cargar las chambas" onRetry={() => void jobs.refetch()} />}
         {jobs.isSuccess && !visible.length && <StateFeedback kind="empty"
           title={notices ? 'Aún no hay avisos para tus oficios' : 'No hay chambas disponibles para este filtro'} />}
-        <div className={styles.requestGrid}>
+        <div className={styles.requestGrid} data-motion-list>
           {visible.map((job) => <RequestCard key={job.id} request={job} actionLabel="Ver y ofrecer mi servicio" />)}
         </div>
       </section>
@@ -175,7 +186,7 @@ export function WorkerWorkspace() {
           <button className={styles.secondary} disabled={boost.isPending} onClick={() => boost.mutate()}>
             {boost.isPending ? 'Activando…' : 'Activar boost'}
           </button>
-          {boost.isSuccess && <p role="status">Tu perfil ya aparece como patrocinado. <Link to="/">Cambiar de modo</Link></p>}
+          {boost.isSuccess && <><p role="status">Tu perfil ya aparece como patrocinado.</p><ButtonLink to="/">Cambiar de modo</ButtonLink></>}
           {boost.isError && <p role="alert" className={styles.error}>{boost.error.message}</p>}
         </aside>
       )}

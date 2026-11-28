@@ -14,4 +14,4 @@ La experiencia es móvil primero y conserva la instalación como PWA.
 Naranja rojizo y amarillo, con superficies claras y oscuras. El lenguaje es directo y cercano, con «chamba» en las pantallas de entrada y búsqueda.
 
 ## Pilot
-El boost de prueba se activa desde una cuenta demo de trabajador. El directorio identifica el patrocinio y distingue los anuncios. El acceso real requiere un cliente OAuth de Google.
+El boost es la única vía de monetización prevista. En la demo se activa desde una cuenta de trabajador y coloca su perfil al inicio del directorio con la etiqueta «Patrocinado». El acceso real requiere un cliente OAuth de Google.

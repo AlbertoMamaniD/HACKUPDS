@@ -1,0 +1,26 @@
+.shovel {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.soil circle { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-shovel='header']) .shovel {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+
+  :global(a:focus-visible [data-shovel='header']) .shovel {
+    transform: rotate(-12deg);
+  }
+
+  :global(a:active [data-shovel='header']) .shovel {
+    transform: translate(-2px, 2px) rotate(12deg);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(a:hover:not(:active) [data-shovel='header']) .shovel {
+    transform: rotate(-12deg);
+  }
+}

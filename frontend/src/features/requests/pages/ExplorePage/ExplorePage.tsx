@@ -57,7 +57,7 @@ export function ExplorePage() {
         />
       )}
       {!isLoading && !error && requests.length > 0 && (
-        <section className={styles.grid} aria-label="Solicitudes publicadas">
+        <section className={styles.grid} aria-label="Solicitudes publicadas" data-motion-list>
           {requests.map((req) => (
             <RequestCard key={req.id} request={req} />
           ))}

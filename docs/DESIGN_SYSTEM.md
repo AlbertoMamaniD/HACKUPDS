@@ -20,7 +20,7 @@ Sistema de diseño **mobile-first** para la PWA **Primera Chamba** (piloto en Ta
 | `motion.css` | Duraciones (`150ms`, `220ms`) y curva `cubic-bezier(0.22, 1, 0.36, 1)` |
 | `breakpoints.css` | Custom media queries (`320`, `375`, `768`, `1024`, `1280`, `1536 px`) |
 
-La entrada y las cabeceras de cada rol usan un fondo naranja a amarillo con texto oscuro. El directorio conserva tarjetas sobre fondo blanco cálido o carbón, con iconos por oficio. En ambas apariencias se indica el patrocinio de cada perfil y los anuncios llevan un rótulo propio.
+La entrada y las cabeceras de cada rol usan un fondo naranja a amarillo con texto oscuro. El directorio conserva tarjetas sobre fondo blanco cálido o carbón, con iconos por oficio. Los perfiles destacados por el boost aparecen al inicio con la etiqueta «Patrocinado».
 
 ## 3. Badges semánticos de cotización
 

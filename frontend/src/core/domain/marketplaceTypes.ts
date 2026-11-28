@@ -66,6 +66,7 @@ export interface RequestDetail {
 }
 
 export interface ProviderProfileDetail {
+  contact?: { phone: string | null; photo: string | null };
   profile: {
     userId: string;
     displayName: string;

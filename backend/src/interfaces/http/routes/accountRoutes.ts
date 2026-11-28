@@ -65,9 +65,7 @@ export function createAccountRouter(db: DatabaseSync, env: AppEnv) {
   }
 
   router.get('/options', (_req, res) => {
-    const ad = env.DIRECTORY_AD_TITLE && env.DIRECTORY_AD_URL
-      ? { title: env.DIRECTORY_AD_TITLE, url: env.DIRECTORY_AD_URL } : undefined;
-    res.json({ data: { googleEnabled: enabled, demoEnabled, ad } });
+    res.json({ data: { googleEnabled: enabled, demoEnabled } });
   });
   router.get('/google', (_req, res) => {
     if (!enabled) return res.redirect(new URL('/?acceso=google', origin).href);

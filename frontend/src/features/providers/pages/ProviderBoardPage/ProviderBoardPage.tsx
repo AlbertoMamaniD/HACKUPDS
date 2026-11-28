@@ -1,4 +1,5 @@
 import { RequestCard } from '@/features/requests/components/RequestCard';
+import { Select } from '@/shared/components/ui/Select';
 import { StateFeedback } from '@/shared/components/ui/StateFeedback';
 import { useProviderBoardPage } from './useProviderBoardPage';
 import styles from './ProviderBoardPage.module.css';
@@ -20,16 +21,15 @@ export function ProviderBoardPage() {
         </div>
         <div className={styles.filterBox}>
           <label htmlFor="zone-filter">Zona</label>
-          <select
+          <Select
             id="zone-filter"
             value={zoneFilter}
-            onChange={(e) => setZoneFilter(e.target.value as typeof zoneFilter)}
-          >
-            <option value="ALL">Todas las zonas</option>
-            {zones.map((z) => (
-              <option key={z} value={z}>{z}</option>
-            ))}
-          </select>
+            onValueChange={(value) => setZoneFilter(value as typeof zoneFilter)}
+            options={[
+              { value: 'ALL', label: 'Todas las zonas' },
+              ...zones.map((z) => ({ value: z, label: z }))
+            ]}
+          />
         </div>
       </div>
 
@@ -39,7 +39,7 @@ export function ProviderBoardPage() {
         <StateFeedback kind="empty" title="No hay pedidos abiertos en esta zona" description="Prueba seleccionando todas las zonas de Tarija." />
       )}
       {!isLoading && !error && requests.length > 0 && (
-        <section className={styles.grid}>
+        <section className={styles.grid} data-motion-list>
           {requests.map((req) => (
             <RequestCard key={req.id} request={req} actionLabel="Ver y cotizar" />
           ))}

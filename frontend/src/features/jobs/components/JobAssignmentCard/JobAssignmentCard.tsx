@@ -57,7 +57,7 @@ export function JobAssignmentCard({
         </Button>
       )}
       {isOwner && assignment.status === 'COMPLETED' && !state.reviewed && !assignment.rating && (
-        <form className={styles.reviewForm} onSubmit={state.submitReview}>
+        <form className={styles.reviewForm} onSubmit={state.submitReview} data-motion-enter>
           <div className={styles.ratingRow}>
             <fieldset className={styles.stars}>
               <legend>Califica el trabajo</legend>

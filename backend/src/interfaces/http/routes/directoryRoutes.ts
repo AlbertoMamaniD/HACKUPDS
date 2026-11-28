@@ -23,8 +23,7 @@ export function createDirectoryRouter(db: DatabaseSync, secret: string, demoEnab
     const { category, sort } = filters.parse(req.query);
     const area = category ?? null;
     const workers = db.prepare(`
-      SELECT p.user_id AS userId, p.display_name AS name, p.headline, p.bio, p.zone,
-        p.categories_json AS categoriesJson, r.phone, r.photo, u.avatar_initials AS initials,
+      SELECT p.user_id AS userId, p.display_name AS name, r.photo, u.avatar_initials AS initials,
         (b.provider_id IS NOT NULL AND b.expires_at > ?) AS sponsored,
         (r.user_id IS NULL) AS demo,
         (SELECT AVG(rating) FROM reviews WHERE provider_id = p.user_id
@@ -40,8 +39,8 @@ export function createDirectoryRouter(db: DatabaseSync, secret: string, demoEnab
       WHERE (? OR r.user_id IS NOT NULL) AND
         (? IS NULL OR EXISTS (SELECT 1 FROM json_each(p.categories_json) WHERE value = ?))
     `).all(new Date().toISOString(), area, area, area, area, Number(demoEnabled), area, area)
-      .map(({ categoriesJson, ...row }) => ({
-        ...row, name: String(row.name), categories: JSON.parse(String(categoriesJson)),
+      .map((row) => ({
+        ...row, name: String(row.name),
         rating: row.rating === null ? null : Number(row.rating),
         completed: Number(row.completed), sponsored: Boolean(row.sponsored), demo: Boolean(row.demo)
       }));

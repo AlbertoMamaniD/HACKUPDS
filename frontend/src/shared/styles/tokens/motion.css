@@ -1,5 +1,9 @@
 :root {
   --duration-fast: 150ms;
   --duration-base: 220ms;
+  --duration-view: 320ms;
+  --duration-exit: 160ms;
+  --duration-stagger: 32ms;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-motion: cubic-bezier(.55, .06, .68, .19);
 }

@@ -1,12 +1,17 @@
 import { Plus, Trash2 } from 'lucide-react';
+import { Controller } from 'react-hook-form';
 import { CATEGORY_LABELS, SERVICE_CATEGORIES, TARIJA_ZONES } from '@/core/domain/types';
 import { Button } from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { Select } from '@/shared/components/ui/Select';
 import { usePublishRequestForm } from './usePublishRequestForm';
 import styles from './PublishRequestForm.module.css';
 
+const CATEGORY_OPTIONS = SERVICE_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABELS[c] }));
+const ZONE_OPTIONS = TARIJA_ZONES.filter((z) => z !== 'Remoto').map((z) => ({ value: z, label: z }));
+
 export function PublishRequestForm() {
-  const { register, errors, isRemote, tasks, addTask, removeTask, onSubmit, isPending, submitError } =
+  const { register, control, errors, isRemote, tasks, addTask, removeTask, onSubmit, isPending, submitError } =
     usePublishRequestForm();
 
   return (
@@ -25,11 +30,18 @@ export function PublishRequestForm() {
         <div className={styles.row}>
           <div className={styles.field}>
             <label htmlFor="req-cat">Categoría</label>
-            <select id="req-cat" {...register('category')}>
-              {SERVICE_CATEGORIES.map((c) => (
-                <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
-              ))}
-            </select>
+            <Controller
+              control={control}
+              name="category"
+              render={({ field }) => (
+                <Select
+                  id="req-cat"
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={CATEGORY_OPTIONS}
+                />
+              )}
+            />
           </div>
           <div className={styles.field}>
             <label htmlFor="req-schedule">¿Cuándo lo necesitas?</label>
@@ -44,11 +56,18 @@ export function PublishRequestForm() {
               <span>Es un servicio remoto</span>
             </label>
             {!isRemote && (
-              <select aria-label="Zona en Tarija" {...register('zone')}>
-                {TARIJA_ZONES.filter((z) => z !== 'Remoto').map((z) => (
-                  <option key={z} value={z}>{z}</option>
-                ))}
-              </select>
+              <Controller
+                control={control}
+                name="zone"
+                render={({ field }) => (
+                  <Select
+                    aria-label="Zona en Tarija"
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    options={ZONE_OPTIONS}
+                  />
+                )}
+              />
             )}
           </div>
           <div className={styles.field}>
@@ -68,13 +87,20 @@ export function PublishRequestForm() {
           </Button>
         </div>
         {tasks.map((task, idx) => (
-          <div key={task.id} className={styles.taskRow}>
+          <div key={task.id} className={styles.taskRow} data-motion-enter>
             <input aria-label={`Tarea ${idx + 1}`} placeholder="Ej. Reparar fuga en baño" {...register(`tasks.${idx}.title`)} />
-            <select aria-label={`Oficio tarea ${idx + 1}`} {...register(`tasks.${idx}.category`)}>
-              {SERVICE_CATEGORIES.map((c) => (
-                <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
-              ))}
-            </select>
+            <Controller
+              control={control}
+              name={`tasks.${idx}.category`}
+              render={({ field }) => (
+                <Select
+                  aria-label={`Oficio tarea ${idx + 1}`}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={CATEGORY_OPTIONS}
+                />
+              )}
+            />
             <Button variant="ghost" aria-label="Quitar tarea" onClick={() => removeTask(idx)}>
               <Trash2 size={16} aria-hidden="true" />
             </Button>

@@ -3,6 +3,8 @@ import { ArrowLeftRight, Bell, BriefcaseBusiness, ClipboardList, DoorOpen, Layou
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { PwaStatusBanner } from '@/shared/components/pwa';
+import { BrandShovel } from '@/shared/components/ui/BrandShovel/BrandShovel';
+import { ScreenMotion } from '../ScreenMotion';
 import styles from '@/shared/styles/marketplace.module.css';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -15,15 +17,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('chamba_theme', theme);
   }, [theme]);
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
 
   const isWorker = currentUser?.role === 'PROVIDER';
   const inWorkspace = pathname !== '/' && !currentUser?.needsProfile;
+  const choosingRole = pathname === '/' && !currentUser?.needsProfile;
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link to="/" className={styles.brand}><img src="/favicon.svg" width={32} height={32} alt="" /> Primera Chamba</Link>
+          <Link to="/" className={styles.brand}><BrandShovel size={32} header /> Primera Chamba</Link>
           <div className={styles.headerActions}>
             {currentUser?.demo && <span className={styles.demo}>Demo</span>}
             <button className={styles.icon} type="button" aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
@@ -37,10 +40,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className={styles.main}>
+      <main className={choosingRole ? `${styles.main} ${styles.roleMain}` : styles.main}>
         {failure && <p className={styles.error} role="alert">No pudimos cerrar tu sesión. Inténtalo de nuevo.</p>}
-        <PwaStatusBanner />
-        {children}
+        <PwaStatusBanner showInstall={!choosingRole} />
+        <ScreenMotion>{children}</ScreenMotion>
       </main>
       {inWorkspace && <nav className={styles.nav} aria-label="Navegación principal">
         {isWorker ? <>

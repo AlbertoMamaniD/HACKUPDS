@@ -4,7 +4,6 @@ import { apiFetch } from './httpClient';
 export interface EntryOptions {
   googleEnabled: boolean;
   demoEnabled: boolean;
-  ad?: { title: string; url: string };
 }
 
 export interface Registration {
@@ -21,11 +20,10 @@ export interface Services {
   categories: ServiceCategory[];
 }
 
-export interface Worker extends Services {
+export interface Worker {
   userId: string;
   name: string;
   initials: string;
-  phone: string | null;
   photo: string | null;
   rating: number | null;
   completed: number;

@@ -42,9 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, []);
 
-  const switchUser = useCallback(async (userId: string) => {
+  const switchUser = useCallback(async (userId: string, ready?: Promise<void>) => {
     const result = await marketplaceApi.switchAccount(userId);
     await accountApi.logout();
+    await ready;
     setStoredToken(result.token);
     queries.clear();
     setCurrentUser({ ...result.user, demo: true });

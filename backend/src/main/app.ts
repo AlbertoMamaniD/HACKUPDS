@@ -72,6 +72,8 @@ export function buildApp(container: AppContainer) {
       confirmCompletion: container.confirmCompletion,
       createReview: container.createReview,
       getProviderProfile: container.getProviderProfile,
+      getProviderContact: (id) => container.db.prepare('SELECT phone, photo FROM registered_accounts WHERE user_id = ?')
+        .get(id) as { phone: string | null; photo: string | null } | undefined,
       getPilotMetrics: container.getPilotMetrics,
       jwtSecret: container.env.JWT_SECRET
     })

@@ -1,5 +1,5 @@
 import { ArrowRight, Calendar, Layers, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ButtonLink } from '@/shared/components/ui/Button/ButtonLink';
 import { CATEGORY_LABELS, type ServiceRequest } from '@/core/domain/types';
 import { formatBs } from '@/shared/lib/formatBs';
 import { Badge } from '@/shared/components/ui/Badge';
@@ -49,10 +49,10 @@ export function RequestCard({ request, actionLabel = 'Ver ofertas' }: RequestCar
         <span className={styles.budget}>
           {request.budgetBs ? `Ref. ${formatBs(request.budgetBs)}` : 'Sin presupuesto fijo'}
         </span>
-        <Link to={`/solicitudes/${request.id}`} className={styles.link}>
+        <ButtonLink to={`/solicitudes/${request.id}`} className={styles.link}>
           {actionLabel}
           <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        </ButtonLink>
       </div>
     </Card>
   );

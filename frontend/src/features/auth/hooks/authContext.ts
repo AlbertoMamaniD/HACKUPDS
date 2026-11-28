@@ -7,7 +7,7 @@ export interface AuthContextValue extends EntryOptions {
   accounts: DemoUser[];
   isLoading: boolean;
   error: string | null;
-  switchUser: (userId: string) => Promise<void>;
+  switchUser: (userId: string, ready?: Promise<void>) => Promise<void>;
   register: (data: Registration) => Promise<void>;
   chooseRole: (role: DemoUser['role']) => Promise<void>;
   logout: () => Promise<void>;

@@ -1,11 +1,12 @@
 import { CheckCircle2, Clock, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ButtonLink } from '@/shared/components/ui/Button/ButtonLink';
 import type { EnrichedQuote } from '@/core/domain/marketplaceTypes';
 import type { RequestTask } from '@/core/domain/types';
 import { formatBs } from '@/shared/lib/formatBs';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Card } from '@/shared/components/ui/Card';
+import { demoProviderContact } from '@/features/providers/demo/demoProviderContact';
 import { useQuoteCard } from './useQuoteCard';
 import styles from './QuoteCard.module.css';
 
@@ -22,15 +23,17 @@ export function QuoteCard({ quote, tasks, isSelected, isDisabled, canSelect, onT
   const { coveredTasks, primaryCategory, priceLabel, priceTone, ratingLabel, hasRelevantReviews, breakdownEntries } =
     useQuoteCard(quote, tasks);
   const { provider } = quote;
+  const demo = demoProviderContact(provider.userId);
 
   return (
     <Card selected={isSelected} className={styles.card}>
       <div className={styles.top}>
-        <div>
-          <Link to={`/prestadores/${provider.userId}?category=${primaryCategory}`} className={styles.providerLink}>
-            {provider.displayName}
-          </Link>
-          <p className={styles.headline}>{provider.headline}</p>
+        <div className={styles.provider}>
+          {demo && <img className={styles.portrait} src={demo.photo} alt="" width={40} height={40} />}
+          <div>
+            <strong className={styles.providerName}>{provider.displayName}</strong>
+            <p className={styles.headline}>{provider.headline}</p>
+          </div>
         </div>
         <div className={styles.priceBlock}>
           <strong className={styles.price}>{formatBs(quote.totalBs)}</strong>
@@ -62,6 +65,9 @@ export function QuoteCard({ quote, tasks, isSelected, isDisabled, canSelect, onT
       <div className={styles.meta}>
         <span><Clock size={14} aria-hidden="true" />{quote.availabilityText}</span>
       </div>
+      <ButtonLink to={`/prestadores/${provider.userId}?category=${primaryCategory}`}>
+        Ver perfil
+      </ButtonLink>
       {canSelect && quote.status === 'PENDING' && (
         <Button variant={isSelected ? 'primary' : 'secondary'} fullWidth disabled={isDisabled} onClick={() => onToggleSelect(quote.id)}>
           {isSelected ? 'Seleccionada (quitar)' : isDisabled ? 'Tarea ya cubierta por otra selección' : 'Seleccionar oferta'}
