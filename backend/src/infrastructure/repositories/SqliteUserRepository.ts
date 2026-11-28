@@ -66,7 +66,7 @@ export class SqliteUserRepository implements UserRepository {
   }
 
   async listDemoAccounts(): Promise<User[]> {
-    const rows = this.db.prepare('SELECT * FROM users ORDER BY role ASC, name ASC').all() as unknown as UserRow[];
+    const rows = this.db.prepare('SELECT users.* FROM users LEFT JOIN registered_accounts ON user_id = id WHERE user_id IS NULL ORDER BY role ASC, name ASC').all() as unknown as UserRow[];
     return rows.map(mapUser);
   }
 

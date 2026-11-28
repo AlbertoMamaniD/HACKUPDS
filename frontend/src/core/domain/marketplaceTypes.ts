@@ -56,6 +56,7 @@ export interface JobAssignment {
   status: 'ACTIVE' | 'COMPLETED';
   createdAt: string;
   completedAt?: string;
+  rating?: number;
 }
 
 export interface RequestDetail {

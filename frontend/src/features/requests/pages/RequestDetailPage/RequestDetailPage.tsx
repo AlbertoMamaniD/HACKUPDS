@@ -23,9 +23,9 @@ export function RequestDetailPage() {
 
   return (
     <div className={styles.page}>
-      <Link to="/" className={styles.backLink}>
+      <Link to={isOwner ? '/mis-solicitudes' : isProvider ? '/prestador' : '/empleador'} className={styles.backLink}>
         <ArrowLeft size={16} aria-hidden="true" />
-        Volver a explorar
+        Volver a las solicitudes
       </Link>
 
       <Card className={styles.headerCard}>
@@ -62,7 +62,9 @@ export function RequestDetailPage() {
         </section>
       )}
 
-      {isProvider && <SubmitQuoteForm requestId={request.id} tasks={request.tasks} />}
+      {isProvider && !isOwner && request.tasks.some(({ status }) => status === 'PENDING') && (
+        <SubmitQuoteForm requestId={request.id} tasks={request.tasks} />
+      )}
 
       <QuoteComparator requestId={request.id} tasks={request.tasks} quotes={quotes} isOwner={isOwner} />
     </div>

@@ -18,6 +18,7 @@ export class SubmitQuote {
   async execute(input: SubmitQuoteInput): Promise<Quote> {
     const request = await this.requests.findById(input.requestId);
     if (!request) throw new NotFoundError('Solicitud no encontrada.');
+    if (request.clientId === input.providerId) throw new ConflictError('No puedes enviar ofertas a tu propia solicitud.');
     if (request.status === 'COMPLETED') throw new ConflictError('La solicitud ya fue completada.');
     const validIds = new Set(request.tasks.map((t) => t.id));
     const uniqueTaskIds = [...new Set(input.taskIds)];

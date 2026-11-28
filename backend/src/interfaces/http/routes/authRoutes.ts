@@ -6,8 +6,10 @@ import { signAuthToken } from '../middlewares/authMiddleware.js';
 const switchSchema = z.object({ userId: z.string().min(1) });
 
 /** Builds authentication and Tarija demo account routes. */
-export function createAuthRouter(authUseCases: DemoAuthUseCases, jwtSecret: string): Router {
+export function createAuthRouter(authUseCases: DemoAuthUseCases, jwtSecret: string, enabled = true): Router {
   const router = Router();
+
+  if (!enabled) return router;
 
   router.get('/demo-accounts', async (_req, res, next) => {
     try {

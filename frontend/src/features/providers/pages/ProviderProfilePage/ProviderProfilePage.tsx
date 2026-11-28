@@ -29,7 +29,7 @@ export function ProviderProfilePage() {
         <p className={styles.bio}>{profile.bio}</p>
         <div className={styles.meta}>
           <span><MapPin size={15} aria-hidden="true" />{profile.zone}, Tarija</span>
-          <span><Clock size={15} aria-hidden="true" />Responde en ~{profile.responseTimeMinutes} min</span>
+          {profile.responseTimeMinutes > 0 && <span><Clock size={15} aria-hidden="true" />Responde en ~{profile.responseTimeMinutes} min</span>}
         </div>
       </Card>
 

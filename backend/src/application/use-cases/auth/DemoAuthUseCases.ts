@@ -26,7 +26,7 @@ export class DemoAuthUseCases {
   }
 
   async switchAccount(userId: string): Promise<PublicUserDto> {
-    const user = await this.users.findById(userId);
+    const user = (await this.users.listDemoAccounts()).find((account) => account.id === userId);
     if (!user) throw new NotFoundError('Cuenta demo no encontrada.');
     return toPublicUser(user);
   }

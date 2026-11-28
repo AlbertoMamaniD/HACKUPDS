@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
+  DIRECTORY_AD_TITLE: z.string().trim().max(90).optional(),
+  DIRECTORY_AD_URL: z.string().url().refine((url) => new URL(url).protocol === 'https:').optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GOOGLE_REDIRECT_URI: z.string().url().optional(),
   PORT: z.coerce.number().int().positive().default(3001),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),

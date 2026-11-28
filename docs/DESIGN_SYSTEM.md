@@ -13,12 +13,14 @@ Sistema de diseño **mobile-first** para la PWA **Primera Chamba** (piloto en Ta
 
 | Archivo | Contenido |
 |---|---|
-| `colors.css` | Paleta de marca (`#1d4ed8`, `#0f766e`, `#d97706`), superficies, bordes, textos y estados semánticos (claro y oscuro) |
+| `colors.css` | Paleta de marca (`#a43716`, `#ff7946`, `#ffd16b`), superficies, bordes, textos y estados semánticos (claro y oscuro) |
 | `typography.css` | Familias (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), escala fluida `clamp()` y pesos |
 | `spacing.css` | Escala de 4/8 px (`--space-1` a `--space-12`) y contenedor `max-width` |
 | `radius-shadows.css` | Radios (`--radius-sm` a `--radius-full`) y sombras suaves con offset + blur |
 | `motion.css` | Duraciones (`150ms`, `220ms`) y curva `cubic-bezier(0.22, 1, 0.36, 1)` |
 | `breakpoints.css` | Custom media queries (`320`, `375`, `768`, `1024`, `1280`, `1536 px`) |
+
+La entrada y las cabeceras de cada rol usan un fondo naranja a amarillo con texto oscuro. El directorio conserva tarjetas sobre fondo blanco cálido o carbón, con iconos por oficio. En ambas apariencias se indica el patrocinio de cada perfil y los anuncios llevan un rótulo propio.
 
 ## 3. Badges semánticos de cotización
 

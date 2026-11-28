@@ -47,6 +47,6 @@ export const acceptQuotesSchema = z.object({
 
 export const createReviewSchema = z.object({
   rating: z.number().int().min(1).max(5),
-  comment: z.string().trim().min(5, 'Cuéntanos brevemente cómo fue el servicio.').max(500),
+  comment: z.string().trim().max(500).default(''),
   category: z.enum(SERVICE_CATEGORIES).optional()
 });

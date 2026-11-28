@@ -11,7 +11,7 @@ import { buildProviderSummary } from '../providers/buildProviderSummary.js';
 export interface RequestDetailResult {
   request: ServiceRequest;
   quotes: EnrichedQuoteDto[];
-  assignments: JobAssignment[];
+  assignments: (JobAssignment & { rating?: number })[];
 }
 
 /** Fetches request detail, category-relevant provider quotes, and active assignments. */
@@ -46,6 +46,11 @@ export class GetRequestDetail {
         return { ...quote, provider: buildProviderSummary(fallback, allReviews, completed, categories) };
       })
     );
-    return { request, quotes, assignments };
+    const ratedAssignments = await Promise.all(assignments.map(async (assignment) => {
+      if (assignment.status !== 'COMPLETED') return assignment;
+      const review = await this.reviews.findByAssignmentId(assignment.id);
+      return { ...assignment, rating: review?.rating };
+    }));
+    return { request, quotes, assignments: ratedAssignments };
   }
 }
