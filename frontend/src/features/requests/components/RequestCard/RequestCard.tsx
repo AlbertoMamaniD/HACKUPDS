@@ -35,15 +35,16 @@ export function RequestCard({ request, actionLabel = 'Ver ofertas' }: RequestCar
       </div>
       <h2 className={styles.title}>{request.title}</h2>
       <p className={styles.description}>{request.description}</p>
+      {request.tasks.length > 1 && (
+        <ul className={styles.taskPreview}>
+          {request.tasks.map((t) => (
+            <li key={t.id}>{CATEGORY_LABELS[t.category]}: {t.title}</li>
+          ))}
+        </ul>
+      )}
       <div className={styles.meta}>
-        <span>
-          <MapPin size={14} aria-hidden="true" />
-          {request.isRemote ? 'Modalidad remota' : `${request.zone}, Tarija`}
-        </span>
-        <span>
-          <Calendar size={14} aria-hidden="true" />
-          {request.preferredSchedule}
-        </span>
+        <span><MapPin size={14} aria-hidden="true" />{request.isRemote ? 'Remoto' : `${request.zone}, Tarija`}</span>
+        <span><Calendar size={14} aria-hidden="true" />{request.preferredSchedule}</span>
       </div>
       <div className={styles.footer}>
         <span className={styles.budget}>

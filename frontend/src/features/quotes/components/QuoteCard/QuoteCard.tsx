@@ -52,6 +52,12 @@ export function QuoteCard({ quote, tasks, isSelected, isDisabled, canSelect, onT
         ))}
       </ul>
       <p className={styles.summary}>{quote.includedSummary}</p>
+      {quote.includedTags.length > 0 && (
+        <div className={styles.tags}>
+          {quote.includedTags.map((tag) => <span key={tag} className={styles.tag}>{tag}</span>)}
+        </div>
+      )}
+      {quote.deliverableNote && <p className={styles.deliverable}>Entregable: {quote.deliverableNote}</p>}
       {breakdownEntries.length > 0 && (
         <dl className={styles.breakdown}>
           {breakdownEntries.map(([label, amount]) => (

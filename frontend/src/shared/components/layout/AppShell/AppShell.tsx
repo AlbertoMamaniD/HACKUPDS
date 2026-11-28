@@ -46,6 +46,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <PwaStatusBanner />
         {children}
       </main>
+      <footer className={styles.footer}>
+        <span>Primera Chamba · Piloto Tarija, Bolivia · Cotizaciones claras en Bs</span>
+      </footer>
       <nav className={styles.mobileNav} aria-label="Navegación móvil">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink

@@ -41,49 +41,111 @@ export const SEED_REQUESTS = [
     status: 'OPEN',
     createdAt: '2026-11-28T09:00:00.000Z',
     tasks: [
-      {
-        id: 'task-depto-fuga',
-        title: 'Reparar una fuga en el lavamanos del baño',
-        category: 'plumbing',
-        status: 'PENDING'
-      },
-      {
-        id: 'task-depto-muebles',
-        title: 'Mover tres muebles pesados al primer piso',
-        category: 'moving',
-        status: 'PENDING'
-      },
-      {
-        id: 'task-depto-limpieza',
-        title: 'Hacer una limpieza final del departamento',
-        category: 'cleaning',
-        status: 'PENDING'
-      }
+      { id: 'task-depto-fuga', title: 'Reparar una fuga en el lavamanos del baño', category: 'plumbing', status: 'PENDING' },
+      { id: 'task-depto-muebles', title: 'Mover tres muebles pesados al primer piso', category: 'moving', status: 'PENDING' },
+      { id: 'task-depto-limpieza', title: 'Hacer una limpieza final del departamento', category: 'cleaning', status: 'PENDING' }
     ]
   },
   {
     id: 'req-escritorio-remoto',
     clientId: 'client-lucia',
     clientName: 'Lucía Fernández',
-    title: 'Armar escritorio en Las Panosas y soporte de catálogo digital',
+    title: 'Armar escritorio en Las Panosas y catálogo en WhatsApp',
     description:
-      'Compré un escritorio en caja para armar en Las Panosas y necesito configurar mi catálogo en WhatsApp Business.',
+      'Compré un escritorio en caja para armar en Las Panosas y además necesito configurar mi catálogo de productos en WhatsApp Business.',
     category: 'furniture_assembly',
     zone: 'Las Panosas',
     isRemote: false,
     exactAddress: 'Calle Alejandro del Carpio #78',
     preferredSchedule: 'Lunes por la tarde',
-    budgetBs: 120,
+    budgetBs: 130,
     photoUrls: [],
     status: 'OPEN',
     createdAt: '2026-11-28T11:30:00.000Z',
     tasks: [
-      {
-        id: 'task-armado-1',
-        title: 'Armar escritorio nuevo en Las Panosas',
-        category: 'furniture_assembly',
-        status: 'PENDING'
-      }
+      { id: 'task-armado-1', title: 'Armar escritorio nuevo en Las Panosas', category: 'furniture_assembly', status: 'PENDING' },
+      { id: 'task-armado-2', title: 'Configurar catálogo en WhatsApp Business', category: 'digital_support', status: 'PENDING' }
+    ]
+  },
+  {
+    id: 'req-ducha-san-roque',
+    clientId: 'client-carlos',
+    clientName: 'Carlos Paredes',
+    title: 'Instalar ducha eléctrica nueva y revisar térmico en San Roque',
+    description:
+      'El térmico actual salta cuando se usa la ducha. Necesito instalar una ducha eléctrica nueva con cableado adecuado y revisar el breaker.',
+    category: 'electricity',
+    zone: 'San Roque',
+    isRemote: false,
+    exactAddress: 'Calle General Trigo #845, cerca de la Iglesia San Roque',
+    preferredSchedule: 'Mañana entre 09:00 y 12:00',
+    budgetBs: 120,
+    photoUrls: [],
+    status: 'OPEN',
+    createdAt: '2026-11-28T11:00:00.000Z',
+    tasks: [
+      { id: 'task-ducha-1', title: 'Instalar ducha eléctrica y revisar térmico', category: 'electricity', status: 'PENDING' }
+    ]
+  },
+  {
+    id: 'req-cafe-las-panosas',
+    clientId: 'client-andrea',
+    clientName: 'Andrea Mendoza',
+    title: 'Fotos de productos y menú digital para cafetería',
+    description:
+      'Abriremos nueva carta de cafés y masitas en Las Panosas. Buscamos fotos profesionales en el local y el diseño de un menú QR + PDF listo para imprimir.',
+    category: 'photography',
+    zone: 'Las Panosas',
+    isRemote: false,
+    exactAddress: 'Calle Daniel Campos #310, Café Aromas del Valle',
+    preferredSchedule: 'Martes por la mañana',
+    budgetBs: 300,
+    photoUrls: [],
+    status: 'OPEN',
+    createdAt: '2026-11-28T11:45:00.000Z',
+    tasks: [
+      { id: 'task-cafe-fotos', title: 'Sesión de 15 fotos de cafés y repostería en el local', category: 'photography', status: 'PENDING' },
+      { id: 'task-cafe-diseno', title: 'Diseño de menú QR y PDF para imprimir', category: 'design', status: 'PENDING' }
+    ]
+  },
+  {
+    id: 'req-tutoria-calculo',
+    clientId: 'client-lucia',
+    clientName: 'Lucía Fernández',
+    title: 'Tutoría intensiva de Cálculo I (derivadas e integrales)',
+    description:
+      'Necesito repasar ejercicios de derivadas y aplicaciones para mi parcial del viernes. Prefiero clase online con pizarra compartida y guía en PDF.',
+    category: 'tutoring',
+    zone: 'Remoto',
+    isRemote: true,
+    exactAddress: undefined,
+    preferredSchedule: 'Jueves 19:00 (90 minutos)',
+    budgetBs: 50,
+    photoUrls: [],
+    status: 'OPEN',
+    createdAt: '2026-11-28T12:00:00.000Z',
+    tasks: [
+      { id: 'task-tutoria-1', title: 'Clase online de 90 min de Cálculo I + guía', category: 'tutoring', status: 'PENDING' }
+    ]
+  },
+  {
+    id: 'req-jardin-tomatitas',
+    clientId: 'client-carlos',
+    clientName: 'Carlos Paredes',
+    title: 'Poda de jardín, limpieza de canaletas y pintado de reja',
+    description:
+      'Tengo una casa de fin de semana en Tomatitas y necesito cortar el pasto, podar dos árboles bajos, limpiar las canaletas del techo y dar una mano de anticorrosivo a la reja frontal.',
+    category: 'other',
+    zone: 'Tomatitas',
+    isRemote: false,
+    exactAddress: 'Camino a Tomatitas km 4, Quinta Los Sauces',
+    preferredSchedule: 'Domingo desde las 08:30',
+    budgetBs: 220,
+    photoUrls: [],
+    status: 'OPEN',
+    createdAt: '2026-11-28T12:15:00.000Z',
+    tasks: [
+      { id: 'task-jardin-1', title: 'Poda de jardín, canaletas y pintura de reja frontal', category: 'other', status: 'PENDING' }
     ]
   }
 ] as const;
@@ -185,5 +247,181 @@ export const SEED_QUOTES = [
     deliverableNote: null,
     status: 'PENDING',
     createdAt: '2026-11-28T09:35:00.000Z'
+  },
+  {
+    id: 'quote-armado-tito',
+    requestId: 'req-escritorio-remoto',
+    providerId: 'prov-tito',
+    taskIds: ['task-armado-1'],
+    scope: 'PARTIAL',
+    totalBs: 75,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Lunes 15:00 – 16:30',
+    includedSummary: 'Armado completo con atornillador inalámbrico, nivelado de cajones y ajuste de bisagras.',
+    includedTags: ['Herramienta propia', 'Retiro de cartones'],
+    breakdown: { visitFeeBs: 0, laborBs: 65, materialsBs: 0, extraExpensesBs: 10 },
+    deliverableNote: null,
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:40:00.000Z'
+  },
+  {
+    id: 'quote-armado-diego',
+    requestId: 'req-escritorio-remoto',
+    providerId: 'prov-diego',
+    taskIds: ['task-armado-2'],
+    scope: 'PARTIAL',
+    totalBs: 55,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Lunes 18:00 – 19:00 (Remoto)',
+    includedSummary: 'Configuración de perfil comercial, carga de hasta 20 productos con precios y mensaje de bienvenida.',
+    includedTags: ['Sesión por Zoom', 'Guía rápida en PDF'],
+    breakdown: null,
+    deliverableNote: 'Catálogo activo y enlace corto para Instagram.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:46:00.000Z'
+  },
+  {
+    id: 'quote-armado-camila',
+    requestId: 'req-escritorio-remoto',
+    providerId: 'prov-camila',
+    taskIds: ['task-armado-2'],
+    scope: 'PARTIAL',
+    totalBs: 50,
+    priceType: 'ESTIMATE',
+    availabilityText: 'Lunes 17:00 (Remoto)',
+    includedSummary: 'Subida de productos, categorías ordenadas y portada básica del catálogo.',
+    includedTags: ['Entrega en el día'],
+    breakdown: null,
+    deliverableNote: 'Incluye portada optimizada.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:50:00.000Z'
+  },
+  {
+    id: 'quote-ducha-andres',
+    requestId: 'req-ducha-san-roque',
+    providerId: 'prov-andres',
+    taskIds: ['task-ducha-1'],
+    scope: 'INTEGRAL',
+    totalBs: 110,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Mañana 09:00 – 10:30',
+    includedSummary: 'Instalación de ducha, cambio de térmico bipolar de 32A y verificación de cableado #10.',
+    includedTags: ['Térmico incluido', 'Prueba de carga', 'Garantía 60 días'],
+    breakdown: { visitFeeBs: 20, laborBs: 70, materialsBs: 20, extraExpensesBs: 0 },
+    deliverableNote: null,
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:12:00.000Z'
+  },
+  {
+    id: 'quote-ducha-equipo',
+    requestId: 'req-ducha-san-roque',
+    providerId: 'prov-equipo-chapaco',
+    taskIds: ['task-ducha-1'],
+    scope: 'INTEGRAL',
+    totalBs: 35,
+    priceType: 'DIAGNOSTIC_VISIT',
+    availabilityText: 'Mañana 10:30 – 11:30',
+    includedSummary: 'Visita técnica para revisar el estado del cableado y breaker antes de cotizar materiales exactos.',
+    includedTags: ['Visita diagnóstica', 'Se descuenta si contrata'],
+    breakdown: { visitFeeBs: 35 },
+    deliverableNote: null,
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:18:00.000Z'
+  },
+  {
+    id: 'quote-cafe-nicolas',
+    requestId: 'req-cafe-las-panosas',
+    providerId: 'prov-nicolas',
+    taskIds: ['task-cafe-fotos'],
+    scope: 'PARTIAL',
+    totalBs: 160,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Martes 09:30 – 11:30',
+    includedSummary: 'Sesión en el local con iluminación portátil, estilizado básico y entrega de 15 fotos editadas en alta.',
+    includedTags: ['15 fotos editadas', 'Formato web + impreso'],
+    breakdown: { visitFeeBs: 0, laborBs: 140, materialsBs: 0, extraExpensesBs: 20 },
+    deliverableNote: 'Carpeta Drive en 24 horas.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:52:00.000Z'
+  },
+  {
+    id: 'quote-cafe-mariela',
+    requestId: 'req-cafe-las-panosas',
+    providerId: 'prov-mariela',
+    taskIds: ['task-cafe-diseno'],
+    scope: 'PARTIAL',
+    totalBs: 140,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Entrega en 48 horas (Remoto)',
+    includedSummary: 'Diseño de carta A4 lista para imprenta + versión móvil con QR y 2 rondas de ajustes.',
+    includedTags: ['Menú QR', 'PDF imprenta', '2 revisiones'],
+    breakdown: null,
+    deliverableNote: 'PDF editable + QR en SVG/PNG.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T11:56:00.000Z'
+  },
+  {
+    id: 'quote-cafe-mariela-int',
+    requestId: 'req-cafe-las-panosas',
+    providerId: 'prov-mariela',
+    taskIds: ['task-cafe-fotos', 'task-cafe-diseno'],
+    scope: 'INTEGRAL',
+    totalBs: 275,
+    priceType: 'ESTIMATE',
+    availabilityText: 'Martes 10:00 fotos + Jueves entrega menú',
+    includedSummary: 'Paquete completo: toma de 12 fotos con luz natural en tu cafetería + diseño de menú QR e impreso.',
+    includedTags: ['Oferta integral', 'Ahorro 25 Bs', 'Un solo contacto'],
+    breakdown: { visitFeeBs: 0, laborBs: 255, materialsBs: 0, extraExpensesBs: 20 },
+    deliverableNote: '12 fotos + menú QR y PDF.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T12:02:00.000Z'
+  },
+  {
+    id: 'quote-tutor-sofia',
+    requestId: 'req-tutoria-calculo',
+    providerId: 'prov-sofia',
+    taskIds: ['task-tutoria-1'],
+    scope: 'INTEGRAL',
+    totalBs: 45,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Jueves 19:00 – 20:30 (Online)',
+    includedSummary: 'Clase en vivo con tableta gráfica, resolución de tus guías de la UAJMS/UCB y formulario en PDF.',
+    includedTags: ['Pizarra digital', 'Formulario PDF', 'Grabación opcional'],
+    breakdown: null,
+    deliverableNote: '90 min en Meet + PDF resuelto.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T12:08:00.000Z'
+  },
+  {
+    id: 'quote-tutor-diego',
+    requestId: 'req-tutoria-calculo',
+    providerId: 'prov-diego',
+    taskIds: ['task-tutoria-1'],
+    scope: 'INTEGRAL',
+    totalBs: 40,
+    priceType: 'ESTIMATE',
+    availabilityText: 'Jueves 20:00 – 21:30 (Online)',
+    includedSummary: 'Repaso práctico de reglas de derivación e integrales indefinidas paso a paso.',
+    includedTags: ['Ejercicios guiados'],
+    breakdown: null,
+    deliverableNote: 'Resumen de ejercicios en PDF.',
+    status: 'PENDING',
+    createdAt: '2026-11-28T12:12:00.000Z'
+  },
+  {
+    id: 'quote-jardin-carla',
+    requestId: 'req-jardin-tomatitas',
+    providerId: 'prov-carla',
+    taskIds: ['task-jardin-1'],
+    scope: 'INTEGRAL',
+    totalBs: 210,
+    priceType: 'CONFIRMED',
+    availabilityText: 'Domingo 08:30 – 13:00',
+    includedSummary: 'Llevamos desmalezadora, escalera, brochas y 1 L de pintura anticorrosiva negra para la reja.',
+    includedTags: ['Herramientas propias', 'Anticorrosivo incluido', 'Limpieza de hojas'],
+    breakdown: { visitFeeBs: 0, laborBs: 160, materialsBs: 35, extraExpensesBs: 15 },
+    deliverableNote: null,
+    status: 'PENDING',
+    createdAt: '2026-11-28T12:25:00.000Z'
   }
 ] as const;

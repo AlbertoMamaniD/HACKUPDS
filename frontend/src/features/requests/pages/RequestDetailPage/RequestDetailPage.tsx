@@ -1,4 +1,4 @@
-import { ArrowLeft, Calendar, Lock, MapPin } from 'lucide-react';
+import { ArrowLeft, Calendar, Lock, MapPin, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORY_LABELS } from '@/core/domain/types';
 import { JobAssignmentCard } from '@/features/jobs/components/JobAssignmentCard';
@@ -36,12 +36,23 @@ export function RequestDetailPage() {
         <h1>{request.title}</h1>
         <p className={styles.description}>{request.description}</p>
         <div className={styles.meta}>
+          <span><User size={15} aria-hidden="true" />{request.clientName}</span>
           <span><MapPin size={15} aria-hidden="true" />{request.isRemote ? 'Remoto' : `${request.zone}, Tarija`}</span>
           <span><Calendar size={15} aria-hidden="true" />{request.preferredSchedule}</span>
           {!request.addressVisible && !request.isRemote && (
             <span><Lock size={15} aria-hidden="true" />Dirección exacta oculta hasta contratar</span>
           )}
         </div>
+        <ul className={styles.taskBreakdown}>
+          {request.tasks.map((task) => (
+            <li key={task.id}>
+              <span>{task.title}</span>
+              <Badge tone={task.status === 'PENDING' ? 'neutral' : 'success'}>
+                {CATEGORY_LABELS[task.category]}
+              </Badge>
+            </li>
+          ))}
+        </ul>
       </Card>
 
       {assignments.length > 0 && (

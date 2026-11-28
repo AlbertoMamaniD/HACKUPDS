@@ -8,6 +8,13 @@
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   max-width: 100%;
+  min-width: 0;
+}
+
+.wrapper:focus-within {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
 }
 
 .icon {
@@ -17,12 +24,20 @@
 
 .select {
   border: 0;
-  background: transparent;
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-xs);
   font-weight: 600;
-  color: var(--color-text);
-  max-width: 170px;
+  width: 100%;
+  max-width: 155px;
+  min-width: 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  text-overflow: ellipsis;
   cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: none;
 }
 
 .srOnly {
@@ -35,7 +50,7 @@
 
 @media (--md) {
   .select {
-    max-width: 240px;
+    max-width: 260px;
     font-size: var(--text-sm);
   }
 }

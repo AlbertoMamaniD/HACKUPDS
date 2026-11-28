@@ -68,6 +68,27 @@
   color: var(--color-text);
 }
 
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tag {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.deliverable {
+  font-size: var(--text-xs);
+  color: var(--color-info);
+  font-weight: 600;
+}
+
 .breakdown {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -90,6 +111,7 @@
 }
 
 .meta {
+  margin-top: auto;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }

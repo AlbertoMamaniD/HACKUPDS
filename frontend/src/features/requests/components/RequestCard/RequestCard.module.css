@@ -2,6 +2,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .badges {
@@ -24,6 +31,17 @@
   overflow: hidden;
 }
 
+.taskPreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -39,6 +57,7 @@
 }
 
 .footer {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark;
+
   --color-primary: #1d4ed8;
   --color-primary-hover: #1e40af;
   --color-secondary: #0f766e;
